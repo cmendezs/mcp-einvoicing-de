@@ -11,6 +11,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.12.1] - 2026-12-31
+
+### Added
+- The legal registration identifier of the seller and buyer (`legal_registration_id` and its scheme, BT-30 / BT-47) is written and read back in CII and XRechnung UBL. A seller with a tax number and no VAT ID can now satisfy `BR-CO-26`.
+- The seller and buyer identifiers (`identifiers`, BT-29 / BT-46) are written and read back in CII and XRechnung UBL.
+
+### Changed
+- A legal registration identifier on the tax representative is written in CII EXTENDED only and refused elsewhere, like the representative's contact details.
+- Identifiers are refused where the output cannot carry them: more than one on the buyer, any in the MINIMUM profile, `scheme_name` in CII, scheme `SEPA` in UBL, and on the tax representative outside CII EXTENDED.
+- Requires `mcp-einvoicing-core>=1.44.1`.
+
+---
+
 ## [0.12.0] - 2026-12-31
 
 Every invoice field that is set now reaches the XML, or the writer refuses the invoice and names the field. Input that was accepted and silently incomplete can now return an error.

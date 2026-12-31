@@ -192,7 +192,8 @@ async def invoice_convert(
             owner: Any = invoice
             for parent in parents:
                 owner = owner[int(parent)] if parent.isdigit() else getattr(owner, parent)
-            setattr(owner, name, None)
+            default = type(owner).model_fields[name].get_default(call_default_factory=True)
+            setattr(owner, name, default)
             data_loss.append(f"Dropped {path}: {reason}.")
 
     # Re-serialize in the target syntax.

@@ -45,6 +45,9 @@ _REPRESENTATIVE_EXTENDED_ONLY = (
     "contact_name",
     "contact_phone",
     "contact_email",
+    "legal_registration_id",
+    "legal_registration_id_scheme",
+    "identifiers",
 )
 
 
@@ -98,7 +101,8 @@ def unwritable_fields(invoice: ZUGFeRDInvoice, syntax: XRechnungSyntax) -> dict[
                 if getattr(representative, name):
                     found[f"tax_representative.{name}"] = (
                         "BG-11 holds name, postal address and VAT number only "
-                        "(the CII EXTENDED profile also has address and contact)"
+                        "(the CII EXTENDED profile also has address, contact, legal "
+                        "registration and identifiers)"
                     )
 
     means = invoice.payment_means
@@ -113,6 +117,20 @@ def unwritable_fields(invoice: ZUGFeRDInvoice, syntax: XRechnungSyntax) -> dict[
             found[f"line_items.{index}.standard_article_id_scheme"] = (
                 "set without standard_article_id"
             )
+
+    if syntax is XRechnungSyntax.CII and invoice.profile is ZUGFeRDProfile.MINIMUM:
+        for role, party in (("seller", invoice.seller), ("buyer", invoice.buyer)):
+            if party.identifiers:
+                found[f"{role}.identifiers"] = "the MINIMUM profile has no element for them"
+    if len(invoice.buyer.identifiers) > 1:
+        found["buyer.identifiers"] = "the buyer may have one identifier only (BT-46)"
+    for role, party in parties.items():
+        for index, identifier in enumerate(party.identifiers if party else []):
+            path = f"{role}.identifiers.{index}"
+            if syntax is XRechnungSyntax.CII and identifier.scheme_name:
+                found[f"{path}.scheme_name"] = "CII has no schemeName on identifiers"
+            if syntax is XRechnungSyntax.UBL and identifier.scheme_id == "SEPA":
+                found[f"{path}.scheme_id"] = "SEPA marks the creditor identifier (BT-90) in UBL"
 
     if syntax is XRechnungSyntax.CII and invoice.document_uuid:
         found["document_uuid"] = "CII has no element for it"

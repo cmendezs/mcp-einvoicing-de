@@ -13,6 +13,7 @@ from typing import Any
 import pytest
 from lxml import etree
 from mcp_einvoicing_core.exceptions import DocumentGenerationError
+from pydantic import ValidationError
 
 from mcp_einvoicing_de.models.xrechnung import XRechnungInvoice
 from mcp_einvoicing_de.models.zugferd import (
@@ -32,6 +33,7 @@ from mcp_einvoicing_de.serializers import (
     ZUGFeRDCIISerializer,
 )
 from mcp_einvoicing_de.tools.invoice_convert import invoice_convert
+from mcp_einvoicing_de.tools.invoice_validate import invoice_validate
 
 LEITWEG = "04011000-1234512345-06"
 OTHER_LEITWEG = "991-33333TEST-33"
@@ -49,6 +51,9 @@ def _party(name: str, vat_id: str, endpoint: str) -> dict[str, Any]:
             "region": "Berlin",
         },
         "vat_id": vat_id,
+        "identifiers": [{"id": f"ID {name}"}],
+        "legal_registration_id": f"HRB {name}",
+        "legal_registration_id_scheme": "0204",
         "electronic_address": endpoint,
         "electronic_address_scheme": "EM",
         "contact_name": f"{name} Kontakt",
@@ -73,6 +78,9 @@ def _allowance(reason: str) -> dict[str, Any]:
 def _invoice() -> dict[str, Any]:
     representative = _party("Vertreter GmbH", "DE123456788", "vertreter@example.de")
     for key in (
+        "identifiers",
+        "legal_registration_id",
+        "legal_registration_id_scheme",
         "electronic_address",
         "electronic_address_scheme",
         "contact_name",
@@ -161,6 +169,9 @@ def _party_cases(prefix: str) -> dict[str, Any]:
     return {
         f"{prefix}.name": "Anders GmbH",
         f"{prefix}.vat_id": "DE111111125",
+        f"{prefix}.identifiers": [{"id": "4000001123452", "scheme_id": "0088"}],
+        f"{prefix}.legal_registration_id": "HRB 999",
+        f"{prefix}.legal_registration_id_scheme": "0002",
         f"{prefix}.electronic_address": "other@example.de",
         f"{prefix}.electronic_address_scheme": "9930",
         f"{prefix}.contact_name": "Other",
@@ -267,6 +278,14 @@ def _set(data: dict[str, Any], path: str, value: Any) -> None:
     node[leaf] = value
 
 
+def _assert_refusal(exc: Exception, path: str) -> None:
+    if isinstance(exc, ValidationError):
+        # The only model-level refusal expected: a scheme without its identifier.
+        assert f"{path.rsplit('.', 1)[-1]} needs" in str(exc)
+    else:
+        assert path.removesuffix("_scheme") in str(exc)
+
+
 def _write(writer: str, data: dict[str, Any]) -> bytes:
     if writer == "zugferd_cii":
         return ZUGFeRDCIISerializer().serialize(ZUGFeRDInvoice.model_validate(data))
@@ -288,8 +307,8 @@ def test_field_change_reaches_the_xml_or_is_refused(writer: str, path: str) -> N
     before = _write(writer, base)
     try:
         after = _write(writer, changed)
-    except DocumentGenerationError as exc:
-        assert path.removesuffix("_scheme") in str(exc)
+    except (DocumentGenerationError, ValidationError) as exc:
+        _assert_refusal(exc, path)
         return
     assert after != before, f"{writer}: changing {path} did not change the XML"
 
@@ -355,8 +374,8 @@ def test_optional_field_on_its_own_is_written_or_refused(writer: str, path: str)
     before = _write(writer, base)
     try:
         after = _write(writer, changed)
-    except DocumentGenerationError as exc:
-        assert path.removesuffix("_scheme") in str(exc)
+    except (DocumentGenerationError, ValidationError) as exc:
+        _assert_refusal(exc, path)
         return
     assert after != before, f"{writer}: adding {path} did not change the XML"
 
@@ -491,3 +510,125 @@ async def test_convert_drops_representative_contact_only_with_allow_data_loss() 
     assert "tax_representative.contact_name" in refused["error"]
     assert "Vertreter GmbH" in allowed["xml_content"]
     assert any("contact_name" in w for w in allowed["data_loss_warnings"])
+
+
+@pytest.mark.parametrize("writer", ["zugferd_cii", "xrechnung_cii", "xrechnung_ubl"])
+def test_legal_registration_is_written_and_read_back(writer: str) -> None:
+    parser = XRechnungUBLParser() if writer == "xrechnung_ubl" else ZUGFeRDCIIParser()
+
+    parsed = parser.parse(_write(writer, _invoice()))
+
+    assert parsed.seller.legal_registration_id == "HRB Muster GmbH"
+    assert parsed.buyer.legal_registration_id == "HRB Kunde AG"
+    assert parsed.seller.legal_registration_id_scheme == "0204"
+    assert parsed.buyer.legal_registration_id_scheme == "0204"
+
+
+def test_extended_cii_carries_the_representative_legal_registration() -> None:
+    data = _invoice()
+    data["profile"] = ZUGFeRDProfile.EXTENDED.value
+    data["tax_representative"]["legal_registration_id"] = "HRB 7"
+
+    parsed = ZUGFeRDCIIParser().parse(_write("zugferd_cii", data))
+
+    assert parsed.tax_representative is not None
+    assert parsed.tax_representative.legal_registration_id == "HRB 7"
+
+
+@pytest.mark.parametrize("writer", ["zugferd_cii", "xrechnung_cii", "xrechnung_ubl"])
+async def test_legal_registration_identifies_a_seller_without_vat_id(writer: str) -> None:
+    data = _invoice()
+    del data["seller"]["vat_id"]
+    data["seller"]["tax_number"] = "21/815/08150"
+
+    result = await invoice_validate(xml_content=_write(writer, data).decode())
+
+    assert "BR-CO-26" not in {error["rule_id"] for error in result["errors"]}
+
+
+@pytest.mark.parametrize("writer", ["zugferd_cii", "xrechnung_cii", "xrechnung_ubl"])
+def test_identifiers_are_written_and_read_back(writer: str) -> None:
+    data = _invoice()
+    data["seller"]["identifiers"] = [
+        {"id": "S-1"},
+        {"id": "4000001123452", "scheme_id": "0088"},
+    ]
+    data["buyer"]["identifiers"] = [{"id": "123456782", "scheme_id": "0060"}]
+    parser = XRechnungUBLParser() if writer == "xrechnung_ubl" else ZUGFeRDCIIParser()
+
+    parsed = parser.parse(_write(writer, data))
+
+    for role in ("seller", "buyer"):
+        read = getattr(parsed, role).identifiers
+        assert [i.model_dump(exclude_none=True) for i in read] == data[role]["identifiers"]
+
+
+def test_extended_cii_carries_the_representative_identifier() -> None:
+    data = _invoice()
+    data["profile"] = ZUGFeRDProfile.EXTENDED.value
+    data["tax_representative"]["identifiers"] = [{"id": "R-1"}]
+
+    parsed = ZUGFeRDCIIParser().parse(_write("zugferd_cii", data))
+
+    assert parsed.tax_representative is not None
+    assert [i.id for i in parsed.tax_representative.identifiers] == ["R-1"]
+
+
+@pytest.mark.parametrize("writer", ["zugferd_cii", "xrechnung_cii", "xrechnung_ubl"])
+def test_a_second_buyer_identifier_is_refused(writer: str) -> None:
+    data = _invoice()
+    data["buyer"]["identifiers"] = [{"id": "B-1"}, {"id": "B-2"}]
+
+    with pytest.raises(DocumentGenerationError, match="buyer.identifiers"):
+        _write(writer, data)
+
+
+def test_minimum_profile_refuses_identifiers() -> None:
+    data = _invoice()
+    data["profile"] = ZUGFeRDProfile.MINIMUM.value
+
+    with pytest.raises(DocumentGenerationError, match="seller.identifiers"):
+        _write("zugferd_cii", data)
+
+
+def test_scheme_name_is_written_in_ubl_and_refused_in_cii() -> None:
+    data = _invoice()
+    data["seller"]["identifiers"] = [{"id": "S-1", "scheme_name": "CR"}]
+
+    assert b'schemeName="CR"' in _write("xrechnung_ubl", data)
+    with pytest.raises(DocumentGenerationError, match="seller.identifiers.0.scheme_name"):
+        _write("xrechnung_cii", data)
+
+
+def test_ubl_refuses_an_identifier_with_the_sepa_scheme() -> None:
+    data = _invoice()
+    data["seller"]["identifiers"] = [{"id": "S-1", "scheme_id": "SEPA"}]
+
+    with pytest.raises(DocumentGenerationError, match="seller.identifiers.0.scheme_id"):
+        _write("xrechnung_ubl", data)
+
+
+async def test_convert_drops_only_the_scheme_name() -> None:
+    data = _invoice()
+    data["seller"]["identifiers"] = [{"id": "S-1", "scheme_name": "CR"}]
+    source = _write("xrechnung_ubl", data).decode()
+
+    result = await invoice_convert(
+        "XRECHNUNG", xml_content=source, target_syntax="CII", allow_data_loss=True
+    )
+
+    seller = ZUGFeRDCIIParser().parse(result["xml_content"].encode()).seller
+    assert [(i.id, i.scheme_name) for i in seller.identifiers] == [("S-1", None)]
+
+
+@pytest.mark.parametrize("writer", ["zugferd_cii", "xrechnung_cii", "xrechnung_ubl"])
+async def test_a_seller_identifier_satisfies_br_co_26(writer: str) -> None:
+    data = _invoice()
+    del data["seller"]["vat_id"]
+    del data["seller"]["legal_registration_id"]
+    del data["seller"]["legal_registration_id_scheme"]
+    data["seller"]["tax_number"] = "21/815/08150"
+
+    result = await invoice_validate(xml_content=_write(writer, data).decode())
+
+    assert "BR-CO-26" not in {error["rule_id"] for error in result["errors"]}

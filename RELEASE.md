@@ -41,6 +41,12 @@ mcp-publisher publish
 
 ## Changelog
 
+### [0.12.1] - 2026-12-31
+
+- Added: the seller and buyer identifiers (BT-29 / BT-46) and legal registration identifier (BT-30 / BT-47) are written and read back in CII and XRechnung UBL, so a seller without a VAT ID can satisfy `BR-CO-26`.
+- Changed: what the output cannot carry is refused by name. The list is in `CHANGELOG.md`.
+- Changed: requires `mcp-einvoicing-core>=1.44.1`.
+
 ### [0.12.0] - 2026-12-31
 
 Every invoice field that is set now reaches the XML, or the writer refuses the invoice and names the field. Input that was accepted and silently incomplete can now return an error.
