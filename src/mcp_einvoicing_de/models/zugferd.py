@@ -67,7 +67,8 @@ class ZUGFeRDParty(EN16931Party):
     leitweg_id: str | None = Field(
         None,
         description=(
-            "Leitweg-ID for public-sector buyers (BT-49). "
+            "Leitweg-ID. For a public-sector buyer it is written as the buyer "
+            "reference (BT-10); leave buyer_reference empty or equal to it. "
             "Format: <Verwaltungsebene>[-<Instanzkennzeichen>]-<Prüfziffer>"
         ),
     )

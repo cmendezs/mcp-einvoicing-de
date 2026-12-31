@@ -6,7 +6,7 @@ Supports:
   requires allow_data_loss=True)
 - ZUGFeRD EN_16931 / EXTENDED ↔ XRechnung in CII syntax (URN swap)
 - XRechnung UBL → XRechnung UBL profile URN swap
-- Cross-syntax CII ↔ UBL transformation via core convert_wire_format (v0.4.0)
+- Cross-syntax CII ↔ UBL transformation through the DE parsers and serializers
 """
 
 from __future__ import annotations
@@ -14,7 +14,6 @@ from __future__ import annotations
 import logging
 from typing import Any
 
-from mcp_einvoicing_core.convert import Syntax, convert_wire_format
 from mcp_einvoicing_core.exceptions import EInvoicingError
 from mcp_einvoicing_core.xml_utils import format_error, resolve_xml_input
 from pydantic import BaseModel, Field
@@ -26,6 +25,7 @@ from mcp_einvoicing_de.serializers import (
     XRechnungUBLSerializer,
     ZUGFeRDCIIParser,
     ZUGFeRDCIISerializer,
+    unwritable_fields,
 )
 from mcp_einvoicing_de.utils.xml_utils import detect_invoice_syntax, detect_zugferd_profile
 
@@ -132,18 +132,6 @@ async def invoice_convert(
             "Use target_syntax='CII' for ZUGFeRD profiles."
         )
 
-    # Cross-syntax conversion: delegate to core convert_wire_format, then
-    # parse the result with the DE parser so DE-specific extensions are preserved.
-    if source_syntax.value != target_syntax_enum.value:
-        try:
-            converted_bytes = convert_wire_format(
-                xml_bytes, target=Syntax(target_syntax_enum.value)
-            )
-        except Exception as exc:
-            return format_error(f"Cross-syntax conversion failed: {exc}")
-        xml_bytes = converted_bytes
-        source_syntax = target_syntax_enum
-
     # Parse the source invoice into the typed model.
     notes: list[str] = []
     data_loss: list[str] = []
@@ -190,6 +178,22 @@ async def invoice_convert(
         invoice = XRechnungInvoice.model_validate(
             {**invoice.model_dump(), "syntax": target_syntax_enum}
         )
+
+    # Fields the target cannot carry are dropped only with allow_data_loss.
+    unwritable = unwritable_fields(invoice, target_syntax_enum)
+    if unwritable:
+        if not allow_data_loss:
+            return format_error(
+                f"Conversion would drop {', '.join(unwritable)}. Re-run with "
+                "allow_data_loss=True to permit this."
+            )
+        for path, reason in unwritable.items():
+            *parents, name = path.split(".")
+            owner: Any = invoice
+            for parent in parents:
+                owner = owner[int(parent)] if parent.isdigit() else getattr(owner, parent)
+            setattr(owner, name, None)
+            data_loss.append(f"Dropped {path}: {reason}.")
 
     # Re-serialize in the target syntax.
     try:

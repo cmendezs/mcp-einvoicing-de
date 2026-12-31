@@ -41,6 +41,14 @@ mcp-publisher publish
 
 ## Changelog
 
+### [0.12.0] - 2026-12-31
+
+Every invoice field that is set now reaches the XML, or the writer refuses the invoice and names the field. Input that was accepted and silently incomplete can now return an error.
+
+- Fixed: the seller tax number (BT-32), the buyer Leitweg-ID (as BT-10) and the XRechnung UBL tax representative (BG-11) were dropped. The parsers read them back, and `invoice_convert` keeps them.
+- Changed: fields the output cannot carry are now refused by name; `invoice_convert` drops them only with `allow_data_loss=True`. The full list is in `CHANGELOG.md`.
+- Changed: requires `mcp-einvoicing-core>=1.42.4`.
+
 ### [0.11.5] - 2026-11-22
 
 - **[DE-LC-2 follow-up]:** removed `KoSITValidator._UNVERIFIED_DEFAULT_KOSIT_URL`. Remote KoSIT validation now requires `EINVOICING_DE_KOSIT_VALIDATOR_URL`; without it `invoice_validate(cloud_validate=True)` returns an explicit error instead of contacting an unconfirmed endpoint. New helper `configured_kosit_url()`.

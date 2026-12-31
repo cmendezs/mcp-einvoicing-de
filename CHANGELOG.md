@@ -11,6 +11,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.12.0] - 2026-12-31
+
+Every invoice field that is set now reaches the XML, or the writer refuses the invoice and names the field. Input that was accepted and silently incomplete can now return an error.
+
+### Fixed
+- The seller tax number (`seller.tax_number`, BT-32) is written in CII and XRechnung UBL, under tax scheme `FC`. A seller with only a tax number produced XML without any tax identifier.
+- `buyer.leitweg_id` is written as the buyer reference (BT-10) when `buyer_reference` is empty.
+- XRechnung UBL writes the tax representative (BG-11).
+- The CII and UBL parsers read back the seller tax number, the tax representative and, from a buyer reference that is a valid Leitweg-ID, `buyer.leitweg_id`.
+- `invoice_convert` between CII and UBL keeps the seller tax number and the tax representative, and reports the source syntax correctly.
+
+### Changed
+- The writers now return an error for: a buyer or tax representative `tax_number`; a `leitweg_id` that would not appear in the XML; tax representative electronic address or contact outside CII EXTENDED; `document_uuid` in CII; `electronic_address_scheme` without an address; `preceding_invoice_date` without a reference; `payment_means.account_name` without IBAN (`bic` too in UBL); `standard_article_id_scheme` without an article ID.
+- `invoice_convert` drops a field the target cannot carry only with `allow_data_loss=True`, and lists it in `data_loss_warnings`.
+- Requires `mcp-einvoicing-core>=1.42.4` (was `>=1.34.1`), which provides the UBL tax representative writer.
+
+---
+
 ## [0.11.5] - 2026-11-22
 
 ### Changed
