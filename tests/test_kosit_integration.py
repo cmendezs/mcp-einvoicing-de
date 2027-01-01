@@ -25,7 +25,9 @@ def en16931_xml(minimal_invoice: object) -> str:
     from mcp_einvoicing_de.models.zugferd import ZUGFeRDProfile
     from mcp_einvoicing_de.serializers import ZUGFeRDCIISerializer
 
-    invoice = minimal_invoice.model_copy(update={"profile": ZUGFeRDProfile.EN_16931})  # type: ignore[union-attr]
+    invoice = minimal_invoice.model_copy(
+        update={"profile": ZUGFeRDProfile.EN_16931, "invoice_type_code": "380"}
+    )  # type: ignore[union-attr]
     xml_bytes = ZUGFeRDCIISerializer().serialize(invoice, pretty_print=True)  # type: ignore[arg-type]
     return xml_bytes.decode("utf-8")
 

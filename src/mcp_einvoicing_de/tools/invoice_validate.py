@@ -23,6 +23,7 @@ from mcp_einvoicing_core.exceptions import EInvoicingError
 from mcp_einvoicing_core.xml_utils import format_error, resolve_xml_input
 from pydantic import BaseModel, Field, field_validator, model_validator
 
+from mcp_einvoicing_de.models.zugferd import ACCOUNTING_AID_PROFILES, NOT_AN_E_RECHNUNG
 from mcp_einvoicing_de.utils.xml_utils import detect_invoice_syntax, detect_zugferd_profile
 from mcp_einvoicing_de.validators.kosit import (
     KOSIT_URL_ENV,
@@ -430,6 +431,17 @@ async def invoice_validate(
             result.profile = profile_name
             result.syntax = syntax
             validator_used = "kosit_cloud"
+
+    if profile_name in {p.name for p in ACCOUNTING_AID_PROFILES}:
+        # Factur-X 1.10 / ZUGFeRD 2.6, rules BR-HYBRID-DE-01 and -02.
+        result.warnings.append(
+            ValidationMessage(
+                severity="warning",
+                rule_id="BR-HYBRID-DE-01" if profile_name == "MINIMUM" else "BR-HYBRID-DE-02",
+                location="/",
+                text=NOT_AN_E_RECHNUNG,
+            )
+        )
 
     findings_errors = [
         ValidationFinding(

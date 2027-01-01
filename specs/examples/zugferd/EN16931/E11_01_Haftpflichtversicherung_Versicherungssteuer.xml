@@ -2,10 +2,10 @@
 <!--English disclaimer below.-->
 <!--
 Nutzungsrechte 
-ZUGFeRD Datenformat Version 2.5.0, 30.06.2026
-Beispiel Version 30.06.2026
+ZUGFeRD Datenformat Version 2.6.0, 02.12.2026
+Beispiel Version 02.12.2026
  
-Zweck des Forums elektronische Rechnung Deutschland FeRD, welches am 31. März 2010 unter der Arbeitsgemeinschaft für 
+Zweck des Forums elektronisch Rechnung Deutschland, welches am 31. März 2010 unter der Arbeitsgemeinschaft für 
 wirtschaftliche Verwaltung e. V. gegründet wurde, ist u. a. die Schaffung und Spezifizierung eines offenen Datenformats 
 für strukturierten elektronischen Datenaustausch auf der Grundlage offener und nicht diskriminierender, standardisierter 
 Technologien („ZUGFeRD Datenformat“).
@@ -19,7 +19,7 @@ Die Spezifikation des FeRD zur Implementierung des ZUGFeRD Datenformats ist in i
 abrufbar unter www.ferd-net.de.
  
 Im Einzelnen schließt die Nutzungsgewährung ein: 
-================================================
+=====================================
  
 FeRD räumt eine Lizenz für die Nutzung des urheberrechtlich geschützten ZUGFeRD Datenformats in der jeweils 
 geltenden und akzeptierten Fassung (www.ferd-net.de) ein. 
@@ -46,7 +46,7 @@ Kosten, Verluste bzw. Schäden hätte normalerweise vorhergesehen werden können
 -->
 <!--
 Right of use 
-ZUGFeRD Data format version 2.5.0, June 30th, 2026
+ZUGFeRD Data format version 2.6.0, December 2, 2026
  
 The purpose of the Forum elektronische Rechnung Deutschland (FeRD), which was founded on March 31, 2010 under the 
 umbrella of Arbeitsgemeinschaft für wirtschaftliche Verwaltung e. V., is, among other things, to create and specify an 
@@ -97,7 +97,7 @@ costs, losses or damages could normally have been foreseen.
     <ram:ID>01.234.567.8-2026-1</ram:ID>
     <ram:TypeCode>575</ram:TypeCode>
     <ram:IssueDateTime>
-      <udt:DateTimeString format="102">20260306</udt:DateTimeString>
+      <udt:DateTimeString format="102">20270306</udt:DateTimeString>
     </ram:IssueDateTime>
     <ram:IncludedNote>
       <ram:Content>Allgemeine Haftpflichtversicherung VSNR: 01.234.567.8
@@ -143,10 +143,10 @@ costs, losses or damages could normally have been foreseen.
           <ram:ChargeIndicator>
             <udt:Indicator>true</udt:Indicator>
           </ram:ChargeIndicator>
-          <ram:CalculationPercent>19</ram:CalculationPercent>
-          <ram:BasisAmount>90.52</ram:BasisAmount>
-          <ram:ActualAmount>17.20</ram:ActualAmount>
-          <ram:Reason>Versicherungssteuer</ram:Reason>
+		      <ram:CalculationPercent>19</ram:CalculationPercent>
+		      <ram:BasisAmount>90.52</ram:BasisAmount>
+		      <ram:ActualAmount>17.20</ram:ActualAmount>
+		      <ram:Reason>Versicherungssteuer</ram:Reason> 	  
         </ram:SpecifiedTradeAllowanceCharge>
         <ram:SpecifiedTradeSettlementLineMonetarySummation>
           <ram:LineTotalAmount>107.72</ram:LineTotalAmount>
@@ -213,20 +213,20 @@ costs, losses or damages could normally have been foreseen.
       </ram:BuyerTradeParty>
     </ram:ApplicableHeaderTradeAgreement>
     <ram:ApplicableHeaderTradeDelivery>
-      <ram:ShipToTradeParty>
-        <ram:PostalTradeAddress>
-          <ram:CountryID>DE</ram:CountryID>
-        </ram:PostalTradeAddress>
-      </ram:ShipToTradeParty>
+		<ram:ShipToTradeParty>
+		  <ram:PostalTradeAddress>
+			  <ram:CountryID>DE</ram:CountryID>
+			</ram:PostalTradeAddress>
+		  </ram:ShipToTradeParty>
     </ram:ApplicableHeaderTradeDelivery>
     <ram:ApplicableHeaderTradeSettlement>
       <ram:InvoiceCurrencyCode>EUR</ram:InvoiceCurrencyCode>
-      <ram:SpecifiedTradeSettlementPaymentMeans>
+	  <ram:SpecifiedTradeSettlementPaymentMeans>
         <ram:TypeCode>58</ram:TypeCode>
         <ram:PayeePartyCreditorFinancialAccount>
           <ram:IBANID>DE89370400440532013000</ram:IBANID>
         </ram:PayeePartyCreditorFinancialAccount>
-      </ram:SpecifiedTradeSettlementPaymentMeans>
+	  </ram:SpecifiedTradeSettlementPaymentMeans>
       <ram:ApplicableTradeTax>
         <ram:CalculatedAmount>0.00</ram:CalculatedAmount>
         <ram:TypeCode>VAT</ram:TypeCode>
@@ -235,17 +235,17 @@ costs, losses or damages could normally have been foreseen.
         <ram:CategoryCode>E</ram:CategoryCode>
         <ram:RateApplicablePercent>0.00</ram:RateApplicablePercent>
       </ram:ApplicableTradeTax>
-      <ram:BillingSpecifiedPeriod>
+	  <ram:BillingSpecifiedPeriod>
         <ram:StartDateTime>
-          <udt:DateTimeString format="102">20260301</udt:DateTimeString>
+          <udt:DateTimeString format="102">20270301</udt:DateTimeString>
         </ram:StartDateTime>
         <ram:EndDateTime>
-          <udt:DateTimeString format="102">20270228</udt:DateTimeString>
+          <udt:DateTimeString format="102">20280229</udt:DateTimeString>
         </ram:EndDateTime>
       </ram:BillingSpecifiedPeriod>
       <ram:SpecifiedTradePaymentTerms>
         <ram:DueDateDateTime>
-          <udt:DateTimeString format="102">20260315</udt:DateTimeString>
+          <udt:DateTimeString format="102">20270315</udt:DateTimeString>
         </ram:DueDateDateTime>
       </ram:SpecifiedTradePaymentTerms>
       <ram:SpecifiedTradeSettlementHeaderMonetarySummation>

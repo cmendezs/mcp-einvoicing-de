@@ -7,13 +7,12 @@ for the two German e-invoicing formats supported by this package.
 
 ```
 specs/
-├── zugferd/                    ZUGFeRD 2.5.2 / Factur-X 1.09.2 (FeRD / FNFE-MPE)
+├── zugferd/                    ZUGFeRD 2.6 / Factur-X 1.10 (FeRD / FNFE-MPE)
 │   ├── MINIMUM/                Profile MINIMUM — Schematron (.sch), XSD, XSLT/
 │   ├── BASICWL/                Profile BASIC WL
 │   ├── BASIC/                  Profile BASIC
 │   ├── EN16931/                Profile EN 16931 (COMFORT)
-│   ├── EXTENDED/               Profile EXTENDED
-│   └── XSD_CII_D22B/           UN/CEFACT CII D22B base XSD
+│   └── EXTENDED/               Profile EXTENDED
 ├── xrechnung/                  XRechnung 3.0.2 — KoSIT validator configuration 2026-01-31
 │   ├── EN16931-CII-validation.xsl   EN 16931 CII XSLT (compiled Schematron)
 │   ├── EN16931-UBL-validation.xsl   EN 16931 UBL XSLT
@@ -33,15 +32,15 @@ specs/
 │   ├── UPSTREAM-README.md      upstream README
 │   └── test-overview.md        per-instance purpose table
 ├── examples/
-│   └── zugferd/                Reference XML examples per profile (from FeRD 2.5.2 release)
+│   └── zugferd/                Reference XML examples per profile (from the ZUGFeRD 2.6 release)
 │       ├── MINIMUM/
 │       ├── BASIC_WL/
 │       ├── BASIC/
 │       ├── EN16931/
 │       ├── EXTENDED/
-│       └── XRECHNUNG/          Not refreshed by the 2.5.2 update (ZUGFeRD-only package; see below)
+│       └── XRECHNUNG/          Hybrid PDFs and XML, with their attachments
 └── documentation/
-    ├── zugferd/                Factur-X 1.09.2 main spec PDF + profile technical appendices + EN 16931 codelist xlsx
+    ├── zugferd/                Factur-X 1.10 main spec PDF + profile technical appendices + EN 16931 codelist xlsx
     └── xrechnung/              XRechnung 3.0.2 specification PDF (2024-06-20)
 ```
 
@@ -49,8 +48,8 @@ specs/
 
 | Asset | Version | Source |
 |---|---|---|
-| ZUGFeRD / Factur-X Schema + Schematron + XSLT + Examples + Documentation | 2.5.2 / 1.09.2 (2026-08-04, effective 2026-09-01) | FeRD / FNFE-MPE release package `ZUGFeRD_2.5.2_EN.zip`, retrieved 2026-08-09 |
-| CII D22B base XSD | D22B | UN/CEFACT; byte-identical to the previously bundled 1.08 copy — confirmed via diff, not re-copied |
+| ZUGFeRD / Factur-X XSD + Schematron + XSLT + Documentation | 2.6 / 1.10 (2026-12-08, applies from 2027-01-04) | FeRD / FNFE-MPE release package `Factur-X-1.10-Zugferd-2.6-2026-12-08-FINAL-DE.zip`, copied 2027-01-01. Apache-2.0 per the specification document. |
+| ZUGFeRD examples | 2.6 | `5.-ZUGFERD-2.6-Example-Beispiele.zip` (FeRD), copied 2027-01-01 |
 | EN 16931 base (UBL + CII) + XRechnung 3.0.2 CIUS (UBL + CII) compiled XSLT | validator-configuration-xrechnung v2026-08-31 (CEN base + XRechnung Schematron v2.6.0) | [itplr-kosit/validator-configuration-xrechnung v2026-08-31](https://github.com/itplr-kosit/validator-configuration-xrechnung/releases/tag/v2026-08-31) release asset `xrechnung-3.0.2-validator-configuration-2026-08-31.zip`, fetched 2026-09-07. Apache-2.0 (KoSIT) over the CEN EN 16931 base (EUPL 1.2). Sourced as one matched set so base and CIUS stay version-consistent, superseding the earlier split (base v2026-01-31 + CIUS from `xrechnung-schematron` v2.6.0), which drifted and mis-validated the v2026-08-31 test suite. The CII EN 16931 base is now bundled explicitly (`EN16931-CII-validation.xsl`); the XRechnung CII path no longer borrows FeRD's `FACTUR-X_EN16931.xslt`, which rejected the XRechnung BT-24 URN (`FX-SCH-A-000556`). |
 | XRechnung test suite (positive reference instances) | v2026-08-31 | [itplr-kosit/xrechnung-testsuite v2026-08-31](https://github.com/itplr-kosit/xrechnung-testsuite/releases/tag/v2026-08-31), Apache-2.0, fetched 2026-09-07. Vendored under `testsuite/`; drives `tests/test_xrechnung_testsuite.py`. |
 | XRechnung specification PDF | 3.0 / 2024-06-20 | xeinkauf.de |
@@ -67,6 +66,11 @@ specs/
   2. **Base/CIUS version drift.** The EN 16931 base was v2026-01-31 while the CIUS overlay was v2.6.0; the mismatch mis-validated the v2026-08-31 suite. All four stylesheets (EN 16931 UBL + CII base, XRechnung UBL + CII CIUS) are now taken from the single matched validator-configuration-xrechnung v2026-08-31 release.
 - Result: 78/78 standard + CIUS positive instances validate clean through the package's XRECHNUNG chain; the 8 `extension`/`cvd` instances are separate XRechnung profiles (own KoSIT scenario) and are xfailed by design.
 - Note (pre-existing, unchanged): KoSIT's XRechnung Schematron folds the `PEPPOL-EN16931-R*` rules into XRechnung validation (via its `peppol-into-xr.xsl`); these have shipped in the XRechnung CIUS stylesheets since v0.11.1 under KoSIT's Apache-2.0 and are not affected by this change.
+
+**2027-01-01 update notes (Factur-X 1.10 / ZUGFeRD 2.6):**
+- Replaced the 1.09.2 profile files, bundled runtime stylesheets, documentation and examples. The examples are flattened into one folder per profile, with the names FeRD ships.
+- The standalone CII base XSD set is not copied (the release ships D25A-1): validation uses the per-profile XSDs. The former D22B copy was removed.
+- Specification points applied: AFRelationship (ch. 5.3.1), document type 751 for MINIMUM and BASIC WL (ch. 5.3.3), XMP `fx:Version` (ch. 6.6.1), `xrechnung.xml` (ch. 7.7), rules BR-HYBRID-DE-01 and -02.
 
 ## Profile URNs
 
@@ -141,7 +145,6 @@ approach is chosen.
 - ZUGFeRD / Factur-X schemas: copyright FeRD and FNFE-MPE. Free to use for
   implementing and testing compliance with the ZUGFeRD and Factur-X standards.
 - KoSIT validator configuration: Apache 2.0 (see `xrechnung/LICENSE`).
-- CII D22B XSD: UN/CEFACT. Bundled in the FeRD release package.
 - DATEV EXTF Buchungsstapel format spec: copyright DATEV eG, distributed via
   `developer.datev.de`. The CSV/XML text specs are bundled here for internal
   reference only; not redistributed as part of the published PyPI wheel

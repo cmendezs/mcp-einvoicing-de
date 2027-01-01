@@ -83,6 +83,8 @@ this.
 Generate a ZUGFeRD 2.x or XRechnung 3.x invoice in XML (CII or UBL) format.
 
 Supports all ZUGFeRD profiles: MINIMUM, BASIC_WL, BASIC, EN_16931, EXTENDED.
+MINIMUM and BASIC_WL are accounting aids, not an E-Rechnung: invoice type code
+751 is set by default and required when a party is in Germany.
 For XRechnung, set profile to XRECHNUNG and choose CII or UBL syntax.
 When the buyer is a German VAT-registered business (DE-prefixed VAT id), the
 Wachstumschancengesetz B2B mandate (effective 2025-01-01, §14 Abs. 2 UStG)

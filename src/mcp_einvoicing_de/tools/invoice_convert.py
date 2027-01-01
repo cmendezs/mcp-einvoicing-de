@@ -19,12 +19,18 @@ from mcp_einvoicing_core.xml_utils import format_error, resolve_xml_input
 from pydantic import BaseModel, Field
 
 from mcp_einvoicing_de.models.xrechnung import XRechnungInvoice, XRechnungSyntax
-from mcp_einvoicing_de.models.zugferd import ZUGFeRDProfile
+from mcp_einvoicing_de.models.zugferd import (
+    ACCOUNTING_AID_PROFILES,
+    ACCOUNTING_AID_TYPE_CODE,
+    NOT_AN_E_RECHNUNG,
+    ZUGFeRDProfile,
+)
 from mcp_einvoicing_de.serializers import (
     XRechnungUBLParser,
     XRechnungUBLSerializer,
     ZUGFeRDCIIParser,
     ZUGFeRDCIISerializer,
+    has_german_party,
     unwritable_fields,
 )
 from mcp_einvoicing_de.utils.xml_utils import detect_invoice_syntax, detect_zugferd_profile
@@ -38,11 +44,6 @@ _PROFILE_ORDER: tuple[ZUGFeRDProfile, ...] = (
     ZUGFeRDProfile.BASIC,
     ZUGFeRDProfile.EN_16931,
     ZUGFeRDProfile.EXTENDED,
-)
-
-# Profiles that omit invoice lines per EN 16931 / FeRD.
-_LINE_FREE_PROFILES: frozenset[ZUGFeRDProfile] = frozenset(
-    {ZUGFeRDProfile.MINIMUM, ZUGFeRDProfile.BASIC_WL}
 )
 
 
@@ -146,7 +147,7 @@ async def invoice_convert(
     # Detect downgrade and handle line-free target profiles.
     downgrade = _is_downgrade(source_profile, target_profile_enum)
     if downgrade:
-        if target_profile_enum in _LINE_FREE_PROFILES and invoice.line_items:
+        if target_profile_enum in ACCOUNTING_AID_PROFILES and invoice.line_items:
             if not allow_data_loss:
                 return format_error(
                     f"Downgrade to {target_profile_enum.name} would drop "
@@ -167,6 +168,28 @@ async def invoice_convert(
             f"Profile change {source_profile.name} -> {target_profile_enum.name}. The GuidelineID "
             "URN is rewritten; no field pruning was needed."
         )
+
+    # German use of BT-3: 751 for MINIMUM / BASIC_WL, never for other profiles.
+    if has_german_party(invoice):
+        code = invoice.invoice_type_code
+        if target_profile_enum in ACCOUNTING_AID_PROFILES and code != ACCOUNTING_AID_TYPE_CODE:
+            # Only a plain invoice maps over unchanged: a credit note would need
+            # its amounts negated.
+            if code != "380":
+                return format_error(
+                    f"Cannot convert type code {code} to {target_profile_enum.name}, which "
+                    f"takes type code {ACCOUNTING_AID_TYPE_CODE} in Germany and states a credit "
+                    "with negative amounts. Create the document anew."
+                )
+            invoice.invoice_type_code = ACCOUNTING_AID_TYPE_CODE
+            notes.append(f"Type code {code} replaced by {ACCOUNTING_AID_TYPE_CODE}.")
+        elif (
+            target_profile_enum not in ACCOUNTING_AID_PROFILES and code == ACCOUNTING_AID_TYPE_CODE
+        ):
+            invoice.invoice_type_code = "380"
+            notes.append(f"Type code {ACCOUNTING_AID_TYPE_CODE} replaced by 380.")
+    if target_profile_enum in ACCOUNTING_AID_PROFILES:
+        notes.append(NOT_AN_E_RECHNUNG)
 
     # Rewrite the profile URN. The XRechnung syntax flag is also kept in sync.
     invoice.profile = target_profile_enum

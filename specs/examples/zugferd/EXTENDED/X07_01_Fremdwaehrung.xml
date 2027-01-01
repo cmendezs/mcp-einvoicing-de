@@ -2,10 +2,10 @@
 <!--English disclaimer below.-->
 <!--
 Nutzungsrechte 
-ZUGFeRD Datenformat Version 2.5.0, 30.06.2026
-Beispiel Version 30.06.2026
+ZUGFeRD Datenformat Version 2.6.0, 02.12.2026
+Beispiel Version 10.03.2026
  
-Zweck des Forums elektronische Rechnung Deutschland FeRD, welches am 31. März 2010 unter der Arbeitsgemeinschaft für 
+Zweck des Forums elektronisch Rechnung Deutschland, welches am 31. März 2010 unter der Arbeitsgemeinschaft für 
 wirtschaftliche Verwaltung e. V. gegründet wurde, ist u. a. die Schaffung und Spezifizierung eines offenen Datenformats 
 für strukturierten elektronischen Datenaustausch auf der Grundlage offener und nicht diskriminierender, standardisierter 
 Technologien („ZUGFeRD Datenformat“).
@@ -19,7 +19,7 @@ Die Spezifikation des FeRD zur Implementierung des ZUGFeRD Datenformats ist in i
 abrufbar unter www.ferd-net.de.
  
 Im Einzelnen schließt die Nutzungsgewährung ein: 
-================================================
+=====================================
  
 FeRD räumt eine Lizenz für die Nutzung des urheberrechtlich geschützten ZUGFeRD Datenformats in der jeweils 
 geltenden und akzeptierten Fassung (www.ferd-net.de) ein. 
@@ -46,7 +46,7 @@ Kosten, Verluste bzw. Schäden hätte normalerweise vorhergesehen werden können
 -->
 <!--
 Right of use 
-ZUGFeRD Data format version 2.5.0, June 30th, 2026
+ZUGFeRD Data format version 2.6.0, December 2, 2026
  
 The purpose of the Forum elektronische Rechnung Deutschland (FeRD), which was founded on March 31, 2010 under the 
 umbrella of Arbeitsgemeinschaft für wirtschaftliche Verwaltung e. V., is, among other things, to create and specify an 
@@ -101,17 +101,17 @@ costs, losses or damages could normally have been foreseen.
     <ram:Name>RECHNUNG</ram:Name>
     <ram:TypeCode>380</ram:TypeCode>
     <ram:IssueDateTime>
-      <udt:DateTimeString format="102">20251201</udt:DateTimeString>
+      <udt:DateTimeString format="102">20271201</udt:DateTimeString>
     </ram:IssueDateTime>
     <ram:IncludedNote>
-      <ram:Content>Mitglieder der Geschäftsleitung
-				H. Meier Geschäftsführer
-				T. Müller Prokurist
-				HRB Braunschweig 12345</ram:Content>
+      <ram:Content>Mitglieder der Geschäftsleitung:
+Geschäftsführer: H. Meier
+Prokurist: T. Müller
+RegisterID: Braunschweig, HRB, 12345</ram:Content>
       <ram:SubjectCode>REG</ram:SubjectCode>
     </ram:IncludedNote>
     <ram:IncludedNote>
-      <ram:Content>Vom 17. Dezember 2025 bis 6. Januar 2026 haben wir Betriebsferien.</ram:Content>
+      <ram:Content>Vom 17. Dezember 2027 bis 6. Januar 2028 haben wir Betriebsferien.</ram:Content>
       <ram:SubjectCode>AAI</ram:SubjectCode>
     </ram:IncludedNote>
     <ram:IncludedNote>
@@ -119,7 +119,7 @@ costs, losses or damages could normally have been foreseen.
       <ram:SubjectCode>TXD</ram:SubjectCode>
     </ram:IncludedNote>
     <ram:IncludedNote>
-      <ram:Content>ZUGFeRD vers 2.5.0 (Extended)</ram:Content>
+      <ram:Content>ZUGFeRD vers 2.6.0 (Extended)</ram:Content>
       <ram:SubjectCode>ACB</ram:SubjectCode>
     </ram:IncludedNote>
     <ram:IncludedNote>
@@ -217,7 +217,7 @@ costs, losses or damages could normally have been foreseen.
           <ram:CountryID>DE</ram:CountryID>
         </ram:PostalTradeAddress>
         <ram:URIUniversalCommunication>
-          <ram:URIID schemeID="0204">04011000-1234512345-35</ram:URIID>
+          <ram:URIID schemeID="0204">04011000-1234512345-06</ram:URIID>
         </ram:URIUniversalCommunication>
       </ram:BuyerTradeParty>
       <ram:SellerTaxRepresentativeTradeParty>
@@ -245,12 +245,12 @@ costs, losses or damages could normally have been foreseen.
           <ram:CountryID>DE</ram:CountryID>
         </ram:PostalTradeAddress>
         <ram:URIUniversalCommunication>
-          <ram:URIID schemeID="0060">999999999</ram:URIID>
+          <ram:URIID schemeID="0060">583729164</ram:URIID>
         </ram:URIUniversalCommunication>
       </ram:ShipToTradeParty>
       <ram:ActualDeliverySupplyChainEvent>
         <ram:OccurrenceDateTime>
-          <udt:DateTimeString format="102">20251125</udt:DateTimeString>
+          <udt:DateTimeString format="102">20271125</udt:DateTimeString>
         </ram:OccurrenceDateTime>
       </ram:ActualDeliverySupplyChainEvent>
     </ram:ApplicableHeaderTradeDelivery>
@@ -272,7 +272,7 @@ costs, losses or damages could normally have been foreseen.
         <ram:TargetCurrencyCode>EUR</ram:TargetCurrencyCode>
         <ram:ConversionRate>1.12244</ram:ConversionRate>
         <ram:ConversionRateDateTime>
-          <udt:DateTimeString format="102">20251125</udt:DateTimeString>
+          <udt:DateTimeString format="102">20271125</udt:DateTimeString>
         </ram:ConversionRateDateTime>
       </ram:TaxApplicableTradeCurrencyExchange>
       <ram:SpecifiedTradeSettlementPaymentMeans>
@@ -293,10 +293,10 @@ costs, losses or damages could normally have been foreseen.
       </ram:ApplicableTradeTax>
       <ram:BillingSpecifiedPeriod>
         <ram:StartDateTime>
-          <udt:DateTimeString format="102">20251101</udt:DateTimeString>
+          <udt:DateTimeString format="102">20271101</udt:DateTimeString>
         </ram:StartDateTime>
         <ram:EndDateTime>
-          <udt:DateTimeString format="102">20251130</udt:DateTimeString>
+          <udt:DateTimeString format="102">20271130</udt:DateTimeString>
         </ram:EndDateTime>
       </ram:BillingSpecifiedPeriod>
       <ram:SpecifiedTradeAllowanceCharge>
@@ -330,13 +330,13 @@ costs, losses or damages could normally have been foreseen.
       <ram:SpecifiedTradePaymentTerms>
         <ram:Description>Zahlbar ohne Abschlag bis </ram:Description>
         <ram:DueDateDateTime>
-          <udt:DateTimeString format="102">20251231</udt:DateTimeString>
+          <udt:DateTimeString format="102">20271231</udt:DateTimeString>
         </ram:DueDateDateTime>
       </ram:SpecifiedTradePaymentTerms>
       <ram:SpecifiedTradePaymentTerms>
         <ram:Description>Zahlbar mit 2% Skonto bis</ram:Description>
         <ram:DueDateDateTime>
-          <udt:DateTimeString format="102">20251214</udt:DateTimeString>
+          <udt:DateTimeString format="102">20271214</udt:DateTimeString>
         </ram:DueDateDateTime>
       </ram:SpecifiedTradePaymentTerms>
       <ram:SpecifiedTradeSettlementHeaderMonetarySummation>

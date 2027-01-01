@@ -102,6 +102,7 @@ class TestTaxRepresentativeEmission:
         minimal_invoice.tax_representative = rep
         # Bump from MINIMUM to EN_16931 so a CII representative block is meaningful.
         minimal_invoice.profile = ZUGFeRDProfile.EN_16931
+        minimal_invoice.invoice_type_code = "380"
 
         xml = ZUGFeRDCIISerializer().serialize(minimal_invoice, pretty_print=False)
         text = xml.decode("utf-8")

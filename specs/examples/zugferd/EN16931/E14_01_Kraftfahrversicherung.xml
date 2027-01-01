@@ -2,8 +2,8 @@
 <!--English disclaimer below.-->
 <!--
 Nutzungsrechte 
-ZUGFeRD Datenformat Version 2.4.0, 29.10.2025
-Beispiel Version 29.10.2025
+ZUGFeRD Datenformat Version 2.6.0, 02.12.2026
+Beispiel Version 02.12.2026
  
 Zweck des Forums elektronisch Rechnung Deutschland, welches am 31. März 2010 unter der Arbeitsgemeinschaft für 
 wirtschaftliche Verwaltung e. V. gegründet wurde, ist u. a. die Schaffung und Spezifizierung eines offenen Datenformats 
@@ -46,7 +46,7 @@ Kosten, Verluste bzw. Schäden hätte normalerweise vorhergesehen werden können
 -->
 <!--
 Right of use 
-ZUGFeRD Data format version 2.4.0, October 29th, 2025
+ZUGFeRD Data format version 2.6.0, December 2, 2026
  
 The purpose of the Forum elektronische Rechnung Deutschland (FeRD), which was founded on March 31, 2010 under the 
 umbrella of Arbeitsgemeinschaft für wirtschaftliche Verwaltung e. V., is, among other things, to create and specify an 
@@ -97,7 +97,7 @@ costs, losses or damages could normally have been foreseen.
     <ram:ID>00.123.456.7-2026-1</ram:ID>
     <ram:TypeCode>575</ram:TypeCode>
     <ram:IssueDateTime>
-      <udt:DateTimeString format="102">20260311</udt:DateTimeString>
+      <udt:DateTimeString format="102">20270311</udt:DateTimeString>
     </ram:IssueDateTime>
     <ram:IncludedNote>
       <ram:Content>Beitragsrechnung zur Kraftfahrtversicherung Nr. 00.123.456.7</ram:Content>
@@ -234,7 +234,7 @@ Max Mustermann
     <ram:ApplicableHeaderTradeDelivery>
       <ram:ActualDeliverySupplyChainEvent>
         <ram:OccurrenceDateTime>
-          <udt:DateTimeString format="102">20260630</udt:DateTimeString>
+          <udt:DateTimeString format="102">20270630</udt:DateTimeString>
         </ram:OccurrenceDateTime>
       </ram:ActualDeliverySupplyChainEvent>
     </ram:ApplicableHeaderTradeDelivery>
@@ -250,7 +250,7 @@ Max Mustermann
       </ram:ApplicableTradeTax>
       <ram:SpecifiedTradePaymentTerms>
         <ram:Description>Einen zu zahlenden Beitrag überweisen Sie bitte auf folgende Bankverbindung:
-DE75123456780000001234, BIC WELADED1MST, Sparkasse Musterstadt Ost. Einfacher für Sie ist es, wenn Sie uns ein SEPA-Lastschriftmandat erteilen. Wir würden dann zu den Fälligkeiten 01.07.2026, 01.10.2026 den jeweiligen Beitrag von dem uns bekannten Konto abbuchen. In diesem Fall würden Sie, sofern sich keine Beitragsänderung ergibt, zukünftig keine Zwischenrechnung erhalten.
+DE75123456780000001234, BIC WELADED1MST, Sparkasse Musterstadt Ost. Einfacher für Sie ist es, wenn Sie uns ein SEPA-Lastschriftmandat erteilen. Wir würden dann zu den Fälligkeiten 01.07.2027, 01.10.2027 den jeweiligen Beitrag von dem uns bekannten Konto abbuchen. In diesem Fall würden Sie, sofern sich keine Beitragsänderung ergibt, zukünftig keine Zwischenrechnung erhalten.
 Beitragsgutschriften aus Ihrem Vertrag erstatten wir per Scheck.
 Rabattservice: Wenn Sie im laufenden Kalenderjahr nur einen Kfz-Haftpflichtschaden oder nur einen Vollkaskoschaden melden, gilt für Sie der Rabattretter.
 

@@ -97,10 +97,10 @@ costs, losses or damages could normally have been foreseen.
     <ram:ID>TX-471102</ram:ID>
     <ram:TypeCode>380</ram:TypeCode>
     <ram:IssueDateTime>
-      <udt:DateTimeString format="102">20191030</udt:DateTimeString>
+      <udt:DateTimeString format="102">20271030</udt:DateTimeString>
     </ram:IssueDateTime>
     <ram:IncludedNote>
-      <ram:Content>Rechnung gemäß Taxifahrt vom 29.10.2019</ram:Content>
+      <ram:Content>Rechnung gemäß Taxifahrt vom 29.10.2027</ram:Content>
     </ram:IncludedNote>
     <ram:IncludedNote>
       <ram:Content>Taxiunternehmen TX GmbH				
@@ -108,7 +108,7 @@ Lieferantenstraße 20
 10369 Berlin				
 Deutschland				
 Geschäftsführer: Hans Mustermann
-Handelsregisternummer: H A 123
+RegisterID: Berlin, HRB, 123
       </ram:Content>
     </ram:IncludedNote>
     <ram:IncludedNote>
@@ -129,7 +129,7 @@ Ihre Kundennummer: GE2020211
           <ram:CountryID>DE</ram:CountryID>
         </ram:PostalTradeAddress>
         <ram:SpecifiedTaxRegistration>
-          <ram:ID schemeID="VA">DE123456789</ram:ID>
+          <ram:ID schemeID="VA">DE123456788</ram:ID>
         </ram:SpecifiedTaxRegistration>
       </ram:SellerTradeParty>
       <ram:BuyerTradeParty>
@@ -146,7 +146,7 @@ Ihre Kundennummer: GE2020211
     <ram:ApplicableHeaderTradeDelivery>
       <ram:ActualDeliverySupplyChainEvent>
         <ram:OccurrenceDateTime>
-          <udt:DateTimeString format="102">20191029</udt:DateTimeString>
+          <udt:DateTimeString format="102">20271029</udt:DateTimeString>
         </ram:OccurrenceDateTime>
       </ram:ActualDeliverySupplyChainEvent>
     </ram:ApplicableHeaderTradeDelivery>
@@ -161,7 +161,7 @@ Ihre Kundennummer: GE2020211
       </ram:ApplicableTradeTax>
       <ram:SpecifiedTradePaymentTerms>
         <ram:DueDateDateTime>
-          <udt:DateTimeString format="102">20191129</udt:DateTimeString>
+          <udt:DateTimeString format="102">20271129</udt:DateTimeString>
         </ram:DueDateDateTime>
       </ram:SpecifiedTradePaymentTerms>
       <ram:SpecifiedTradeSettlementHeaderMonetarySummation>

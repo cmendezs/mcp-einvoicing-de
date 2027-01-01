@@ -2,10 +2,10 @@
 <!--English disclaimer below.-->
 <!--
 Nutzungsrechte 
-ZUGFeRD Datenformat Version 2.5.0, 30.06.2026
-Beispiel Version 30.06.2026
+ZUGFeRD Datenformat Version 2.6.0, 02.12.2026
+Beispiel Version 02.12.2026
  
-Zweck des Forums elektronische Rechnung Deutschland FeRD, welches am 31. März 2010 unter der Arbeitsgemeinschaft für 
+Zweck des Forums elektronisch Rechnung Deutschland, welches am 31. März 2010 unter der Arbeitsgemeinschaft für 
 wirtschaftliche Verwaltung e. V. gegründet wurde, ist u. a. die Schaffung und Spezifizierung eines offenen Datenformats 
 für strukturierten elektronischen Datenaustausch auf der Grundlage offener und nicht diskriminierender, standardisierter 
 Technologien („ZUGFeRD Datenformat“).
@@ -19,7 +19,7 @@ Die Spezifikation des FeRD zur Implementierung des ZUGFeRD Datenformats ist in i
 abrufbar unter www.ferd-net.de.
  
 Im Einzelnen schließt die Nutzungsgewährung ein: 
-================================================
+=====================================
  
 FeRD räumt eine Lizenz für die Nutzung des urheberrechtlich geschützten ZUGFeRD Datenformats in der jeweils 
 geltenden und akzeptierten Fassung (www.ferd-net.de) ein. 
@@ -46,7 +46,7 @@ Kosten, Verluste bzw. Schäden hätte normalerweise vorhergesehen werden können
 -->
 <!--
 Right of use 
-ZUGFeRD Data format version 2.5.0, June 30th, 2026
+ZUGFeRD Data format version 2.6.0, December 2, 2026
  
 The purpose of the Forum elektronische Rechnung Deutschland (FeRD), which was founded on March 31, 2010 under the 
 umbrella of Arbeitsgemeinschaft für wirtschaftliche Verwaltung e. V., is, among other things, to create and specify an 
@@ -97,14 +97,14 @@ costs, losses or damages could normally have been foreseen.
     <ram:ID>R25-31</ram:ID>
     <ram:TypeCode>380</ram:TypeCode>
     <ram:IssueDateTime>
-      <udt:DateTimeString format="102">20260603</udt:DateTimeString>
+      <udt:DateTimeString format="102">20270603</udt:DateTimeString>
     </ram:IssueDateTime>
     <ram:IncludedNote>
       <ram:Content>Inhaber(in): Herr/Frau I(in) etc. </ram:Content>
       <ram:SubjectCode>REG</ram:SubjectCode>
     </ram:IncludedNote>
     <ram:IncludedNote>
-      <ram:Content>ZUGFeRD vers 2.5.0 EN16931 (Comfort)</ram:Content>
+      <ram:Content>ZUGFeRD vers 2.6.0 EN16931 (Comfort)</ram:Content>
       <ram:SubjectCode>ACB</ram:SubjectCode>
     </ram:IncludedNote>
   </rsm:ExchangedDocument>
@@ -116,7 +116,7 @@ costs, losses or damages could normally have been foreseen.
       <ram:SpecifiedTradeProduct>
         <ram:SellerAssignedID>SE0815</ram:SellerAssignedID>
         <ram:Name>Physiotherapie</ram:Name>
-        <ram:Description>Behandlungen aufgrund der Verordnung von Frau Dr. Heilerin vom 05.04.2026 an folgenden Terminen: 11.04.2026; 14.04.2026; 19.04.2026; 24.04.2026; 27.04.2026; 11.05.2026; 15.05.2026; 17.05.2026; 22.05.2026; 30.05.2026</ram:Description>
+        <ram:Description>Behandlungen aufgrund der Verordnung von Frau Dr. Heilerin vom 05.04.2027 an folgenden Terminen: 11.04.2027; 14.04.2027; 19.04.2027; 24.04.2027; 27.04.2027; 11.05.2027; 15.05.2027; 17.05.2027; 22.05.2027; 30.05.2027</ram:Description>
       </ram:SpecifiedTradeProduct>
       <ram:SpecifiedLineTradeAgreement>
         <ram:NetPriceProductTradePrice>
@@ -144,7 +144,7 @@ costs, losses or damages could normally have been foreseen.
       <ram:SpecifiedTradeProduct>
         <ram:SellerAssignedID>SE0816</ram:SellerAssignedID>
         <ram:Name>Hausbesuch</ram:Name>
-        <ram:Description>An folgenden Terminen: 11.04.2026; 14.04.2026; 19.04.2026; 24.04.2026; 27.04.2026; 11.05.2026; 15.05.2026; 17.05.2026; 22.05.2026; 30.05.2026</ram:Description>
+        <ram:Description>An folgenden Terminen: 11.04.2027; 14.04.2027; 19.04.2027; 24.04.2027; 27.04.2027; 11.05.2027; 15.05.2027; 17.05.2027; 22.05.2027; 30.05.2027</ram:Description>
       </ram:SpecifiedTradeProduct>
       <ram:SpecifiedLineTradeAgreement>
         <ram:NetPriceProductTradePrice>
@@ -202,7 +202,7 @@ costs, losses or damages could normally have been foreseen.
     <ram:ApplicableHeaderTradeDelivery>
       <ram:ActualDeliverySupplyChainEvent>
         <ram:OccurrenceDateTime>
-          <udt:DateTimeString format="102">20260530</udt:DateTimeString>
+          <udt:DateTimeString format="102">20270530</udt:DateTimeString>
         </ram:OccurrenceDateTime>
       </ram:ActualDeliverySupplyChainEvent>
     </ram:ApplicableHeaderTradeDelivery>
@@ -225,16 +225,16 @@ costs, losses or damages could normally have been foreseen.
       </ram:ApplicableTradeTax>
       <ram:BillingSpecifiedPeriod>
         <ram:StartDateTime>
-          <udt:DateTimeString format="102">20260411</udt:DateTimeString>
+          <udt:DateTimeString format="102">20270411</udt:DateTimeString>
         </ram:StartDateTime>
         <ram:EndDateTime>
-          <udt:DateTimeString format="102">20260530</udt:DateTimeString>
+          <udt:DateTimeString format="102">20270530</udt:DateTimeString>
         </ram:EndDateTime>
       </ram:BillingSpecifiedPeriod>
       <ram:SpecifiedTradePaymentTerms>
-        <ram:Description>Den Rechnungsbetrag überweisen Sie bitte bis zum 21.06.2026 auf das unten angegebene Konto.</ram:Description>
+        <ram:Description>Den Rechnungsbetrag überweisen Sie bitte bis zum 21.06.2027 auf das unten angegebene Konto.</ram:Description>
         <ram:DueDateDateTime>
-          <udt:DateTimeString format="102">20260621</udt:DateTimeString>
+          <udt:DateTimeString format="102">20270621</udt:DateTimeString>
         </ram:DueDateDateTime>
       </ram:SpecifiedTradePaymentTerms>
       <ram:SpecifiedTradeSettlementHeaderMonetarySummation>

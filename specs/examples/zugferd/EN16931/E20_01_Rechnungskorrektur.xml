@@ -2,10 +2,10 @@
 <!--English disclaimer below.-->
 <!--
 Nutzungsrechte 
-ZUGFeRD Datenformat Version 2.5.0, 30.06.2026
-Beispiel Version 30.06.2026
+ZUGFeRD Datenformat Version 2.6.0, 02.12.2026
+Beispiel Version 02.12.2026
  
-Zweck des Forums elektronische Rechnung Deutschland FeRD, welches am 31. März 2010 unter der Arbeitsgemeinschaft für 
+Zweck des Forums elektronisch Rechnung Deutschland, welches am 31. März 2010 unter der Arbeitsgemeinschaft für 
 wirtschaftliche Verwaltung e. V. gegründet wurde, ist u. a. die Schaffung und Spezifizierung eines offenen Datenformats 
 für strukturierten elektronischen Datenaustausch auf der Grundlage offener und nicht diskriminierender, standardisierter 
 Technologien („ZUGFeRD Datenformat“).
@@ -19,7 +19,7 @@ Die Spezifikation des FeRD zur Implementierung des ZUGFeRD Datenformats ist in i
 abrufbar unter www.ferd-net.de.
  
 Im Einzelnen schließt die Nutzungsgewährung ein: 
-================================================
+=====================================
  
 FeRD räumt eine Lizenz für die Nutzung des urheberrechtlich geschützten ZUGFeRD Datenformats in der jeweils 
 geltenden und akzeptierten Fassung (www.ferd-net.de) ein. 
@@ -46,7 +46,7 @@ Kosten, Verluste bzw. Schäden hätte normalerweise vorhergesehen werden können
 -->
 <!--
 Right of use 
-ZUGFeRD Data format version 2.5.0, June 30th, 2026
+ZUGFeRD Data format version 2.6.0, December 2, 2026
  
 The purpose of the Forum elektronische Rechnung Deutschland (FeRD), which was founded on March 31, 2010 under the 
 umbrella of Arbeitsgemeinschaft für wirtschaftliche Verwaltung e. V., is, among other things, to create and specify an 
@@ -97,7 +97,7 @@ costs, losses or damages could normally have been foreseen.
     <ram:ID>RK21012345</ram:ID>
     <ram:TypeCode>384</ram:TypeCode>
     <ram:IssueDateTime>
-      <udt:DateTimeString format="102">20260515</udt:DateTimeString>
+      <udt:DateTimeString format="102">20270515</udt:DateTimeString>
     </ram:IssueDateTime>
     <ram:IncludedNote>
       <ram:Content>Es bestehen Rabatt- oder Bonusvereinbarungen.</ram:Content>
@@ -107,37 +107,35 @@ costs, losses or damages could normally have been foreseen.
       <ram:Content>MUSTERLIEFERANT GMBH
 BAHNHOFSTRASSE 99
 99199 MUSTERHAUSEN
-Geschäftsführung:
-Max Mustermann
+Geschäftsführung: Max Mustermann
 USt-IdNr: DE123456789
 Telefon: +49 932 431 0
-www.musterlieferant.de
-HRB Nr. 372876
-Amtsgericht Musterstadt
-GLN 4304171000002
+Website: www.musterlieferant.de
+RegisterID: Musterstadt, HRB, 372876
+GLN: 4304171000002
       </ram:Content>
       <ram:SubjectCode>REG</ram:SubjectCode>
     </ram:IncludedNote>
     <ram:IncludedNote>
       <ram:Content>Bei Rückfragen:
 Telefon: +49 932 431 500
-E-Mail : max.muster@musterlieferant.de
+E-Mail: max.muster@musterlieferant.de
       </ram:Content>
     </ram:IncludedNote>
     <ram:IncludedNote>
-      <ram:Content>Ursprungsbeleg-Nr  : R87654321012345
-Reklamationsnummer : REKLA-2018-235
+      <ram:Content>Ursprungsbeleg-Nr: R87654321012345
+Reklamationsnummer: REKLA-2018-235
       </ram:Content>
     </ram:IncludedNote>
     <ram:IncludedNote>
       <ram:Content>Warenempfänger
-GLN 430417088093
+GLN: 430417088093
 MUSTER-MARKT
 
 HAUPTSTRASSE 44
 31157 SARSTEDT
 
-Abteilung : 8211
+Abteilung: 8211
       </ram:Content>
     </ram:IncludedNote>
   </rsm:ExchangedDocument>
@@ -249,7 +247,7 @@ VKE/Geb: 1
     <ram:ApplicableHeaderTradeDelivery>
       <ram:ActualDeliverySupplyChainEvent>
         <ram:OccurrenceDateTime>
-          <udt:DateTimeString format="102">20260407</udt:DateTimeString>
+          <udt:DateTimeString format="102">20270407</udt:DateTimeString>
         </ram:OccurrenceDateTime>
       </ram:ActualDeliverySupplyChainEvent>
       <ram:DespatchAdviceReferencedDocument>

@@ -15,7 +15,12 @@ from mcp_einvoicing_core.xml_utils import format_error
 from pydantic import BaseModel, Field
 
 from mcp_einvoicing_de.models.xrechnung import XRechnungInvoice
-from mcp_einvoicing_de.models.zugferd import ZUGFeRDInvoice, ZUGFeRDProfile
+from mcp_einvoicing_de.models.zugferd import (
+    ACCOUNTING_AID_PROFILES,
+    NOT_AN_E_RECHNUNG,
+    ZUGFeRDInvoice,
+    ZUGFeRDProfile,
+)
 from mcp_einvoicing_de.serializers import XRechnungUBLSerializer, ZUGFeRDCIISerializer
 
 logger = logging.getLogger(__name__)
@@ -31,6 +36,7 @@ class InvoiceCreateOutput(BaseModel):
     profile: str
     syntax: str
     invoice_number: str
+    notes: list[str] = Field(default_factory=list, description="Limits of the produced document")
 
 
 _DE_B2B_MANDATE_NOTE = (
@@ -63,6 +69,8 @@ async def invoice_create(
     """Generate a ZUGFeRD 2.x or XRechnung 3.x invoice in XML (CII or UBL) format.
 
     Supports all ZUGFeRD profiles: MINIMUM, BASIC_WL, BASIC, EN_16931, EXTENDED.
+    MINIMUM and BASIC_WL are accounting aids, not an E-Rechnung: invoice type code
+    751 is set by default and required when a party is in Germany.
     For XRechnung, set profile to XRECHNUNG and choose CII or UBL syntax.
     When the buyer is a German VAT-registered business (DE-prefixed VAT id), the
     Wachstumschancengesetz B2B mandate (effective 2025-01-01, §14 Abs. 2 UStG)
@@ -97,6 +105,11 @@ async def invoice_create(
             invoice_model = ZUGFeRDInvoice.model_validate(invoice)
     except Exception as exc:
         return {"error": f"Invoice validation failed: {exc}"}
+
+    if output_format == "pdf" and syntax == "UBL":
+        return {
+            "error": "A hybrid PDF embeds CII XML only. Use syntax='CII' or output_format='xml'."
+        }
 
     # B2B mandate check: reject non-XML output for German VAT-registered buyers unless
     # the caller explicitly opts in to the 2025-2026 transitional period.
@@ -135,6 +148,8 @@ async def invoice_create(
     except Exception as exc:
         return {"error": f"Serialization failed: {exc}"}
 
+    notes = [NOT_AN_E_RECHNUNG] if invoice_model.profile in ACCOUNTING_AID_PROFILES else []
+
     if output_format == "pdf":
         import base64
 
@@ -151,6 +166,7 @@ async def invoice_create(
             profile=invoice_model.profile.name,
             syntax=syntax,
             invoice_number=invoice_model.invoice_number,
+            notes=notes,
         )
         return output.model_dump()
 
@@ -159,5 +175,6 @@ async def invoice_create(
         profile=invoice_model.profile.name,
         syntax=syntax,
         invoice_number=invoice_model.invoice_number,
+        notes=notes,
     )
     return output.model_dump()

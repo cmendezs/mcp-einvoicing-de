@@ -2,10 +2,10 @@
 <!--English disclaimer below.-->
 <!--
 Nutzungsrechte 
-ZUGFeRD Datenformat Version 2.5.0, 30.06.2026
-Beispiel Version 30.06.2026
+ZUGFeRD Datenformat Version 2.6.0, 02.12.2026
+Beispiel Version 02.12.2026
  
-Zweck des Forums elektronische Rechnung Deutschland FeRD, welches am 31. März 2010 unter der Arbeitsgemeinschaft für 
+Zweck des Forums elektronisch Rechnung Deutschland, welches am 31. März 2010 unter der Arbeitsgemeinschaft für 
 wirtschaftliche Verwaltung e. V. gegründet wurde, ist u. a. die Schaffung und Spezifizierung eines offenen Datenformats 
 für strukturierten elektronischen Datenaustausch auf der Grundlage offener und nicht diskriminierender, standardisierter 
 Technologien („ZUGFeRD Datenformat“).
@@ -19,7 +19,7 @@ Die Spezifikation des FeRD zur Implementierung des ZUGFeRD Datenformats ist in i
 abrufbar unter www.ferd-net.de.
  
 Im Einzelnen schließt die Nutzungsgewährung ein: 
-================================================
+=====================================
  
 FeRD räumt eine Lizenz für die Nutzung des urheberrechtlich geschützten ZUGFeRD Datenformats in der jeweils 
 geltenden und akzeptierten Fassung (www.ferd-net.de) ein. 
@@ -46,7 +46,7 @@ Kosten, Verluste bzw. Schäden hätte normalerweise vorhergesehen werden können
 -->
 <!--
 Right of use 
-ZUGFeRD Data format version 2.5.0, June 30th, 2026
+ZUGFeRD Data format version 2.6.0, December 2, 2026
  
 The purpose of the Forum elektronische Rechnung Deutschland (FeRD), which was founded on March 31, 2010 under the 
 umbrella of Arbeitsgemeinschaft für wirtschaftliche Verwaltung e. V., is, among other things, to create and specify an 
@@ -97,31 +97,31 @@ costs, losses or damages could normally have been foreseen.
     <ram:ID>9314110911/00/M/00/N</ram:ID>
     <ram:TypeCode>380</ram:TypeCode>
     <ram:IssueDateTime>
-      <udt:DateTimeString format="102">20260301</udt:DateTimeString>
+      <udt:DateTimeString format="102">20270301</udt:DateTimeString>
     </ram:IssueDateTime>
     <ram:IncludedNote>
-      <ram:Content>Geschäftsführer: Maxima Musterfrau</ram:Content>
+	  <ram:Content>Geschäftsführer: Maxima Musterfrau</ram:Content>
       <ram:SubjectCode>REG</ram:SubjectCode>
     </ram:IncludedNote>
-    <ram:IncludedNote>
-      <ram:Content>Handelsregisternummer: HRB Nr. 372876</ram:Content>
+	<ram:IncludedNote>
+	  <ram:Content>RegisterID: Musterstadt, HRB, 372876</ram:Content>
       <ram:SubjectCode>REG</ram:SubjectCode>
-    </ram:IncludedNote>
+    </ram:IncludedNote>		          
     <ram:IncludedNote>
-      <ram:Content>Übergabe am 29.09.2018/ 10:35
+      <ram:Content>Übergabe am 29.09.2019/ 10:35
 	  Ort: Frankfurt a. M.
 	  km: 17791
       </ram:Content>
     </ram:IncludedNote>
     <ram:IncludedNote>
-      <ram:Content>Rückgabe am 01.10.2018/ 10:19
+      <ram:Content>Rückgabe am 01.10.2019/ 10:19
 	  Ort: Frankfurt a. M.
 	  km: 18664
       </ram:Content>
     </ram:IncludedNote>
     <ram:IncludedNote>
       <ram:Content>Übernahme: Frankfurt
-	  Datum: 01.10.2018
+	  Datum: 01.10.2019
 	  Zeit: 10:19
 	  km/out: 177791
 	  km/in: 18664
@@ -132,7 +132,7 @@ costs, losses or damages could normally have been foreseen.
       </ram:Content>
     </ram:IncludedNote>
     <ram:IncludedNote>
-      <ram:Content>ZUGFeRD vers 2.5.0 EN16931 (Comfort)</ram:Content>
+      <ram:Content>ZUGFeRD vers 2.6.0 EN16931 (Comfort)</ram:Content>
       <ram:SubjectCode>ACB</ram:SubjectCode>
     </ram:IncludedNote>
   </rsm:ExchangedDocument>
@@ -338,7 +338,7 @@ costs, losses or damages could normally have been foreseen.
     <ram:ApplicableHeaderTradeDelivery>
       <ram:ActualDeliverySupplyChainEvent>
         <ram:OccurrenceDateTime>
-          <udt:DateTimeString format="102">20260225</udt:DateTimeString>
+          <udt:DateTimeString format="102">20270225</udt:DateTimeString>
         </ram:OccurrenceDateTime>
       </ram:ActualDeliverySupplyChainEvent>
       <ram:DespatchAdviceReferencedDocument>

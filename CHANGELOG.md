@@ -11,6 +11,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.13.0] - 2027-01-01
+
+Factur-X 1.10 / ZUGFeRD 2.6, which applies from 2027-01-04.
+
+### Changed
+- The bundled Factur-X Schematron stylesheets and code databases for all five profiles are those of Factur-X 1.10.
+- The MINIMUM and BASIC WL profiles take invoice type code `751`, which is now their default. When the seller or buyer is in Germany, the writers refuse any other code for these profiles, and `751` for every other profile. State a credit note in these two profiles with negative quantities and amounts.
+- `invoice_convert` replaces `380` with `751` (and `751` with `380`) when the target profile requires it, and refuses any other type code for MINIMUM and BASIC WL.
+- Hybrid PDF: MINIMUM and BASIC WL attach the XML with AFRelationship `Data`. XRECHNUNG attaches it as `xrechnung.xml` with XMP version `3.0`.
+- `invoice_create` refuses a hybrid PDF with UBL syntax: a hybrid PDF embeds CII only.
+- Requires `mcp-einvoicing-core>=1.45.0`.
+
+### Added
+- `invoice_create` returns `notes` stating that MINIMUM and BASIC WL are accounting aids and not an E-Rechnung; `invoice_validate` warns with `BR-HYBRID-DE-01` / `BR-HYBRID-DE-02`.
+
+---
+
 ## [0.12.1] - 2026-12-31
 
 ### Added

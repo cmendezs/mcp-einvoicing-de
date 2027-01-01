@@ -2,10 +2,10 @@
 <!--English disclaimer below.-->
 <!--
 Nutzungsrechte 
-ZUGFeRD Datenformat Version 2.5.0, 30.06.2026
-Beispiel Version 30.06.2026
+ZUGFeRD Datenformat Version 2.6.0, 02.12.2026
+Beispiel Version 02.12.2026
  
-Zweck des Forums elektronische Rechnung Deutschland FeRD, welches am 31. März 2010 unter der Arbeitsgemeinschaft für 
+Zweck des Forums elektronisch Rechnung Deutschland, welches am 31. März 2010 unter der Arbeitsgemeinschaft für 
 wirtschaftliche Verwaltung e. V. gegründet wurde, ist u. a. die Schaffung und Spezifizierung eines offenen Datenformats 
 für strukturierten elektronischen Datenaustausch auf der Grundlage offener und nicht diskriminierender, standardisierter 
 Technologien („ZUGFeRD Datenformat“).
@@ -19,7 +19,7 @@ Die Spezifikation des FeRD zur Implementierung des ZUGFeRD Datenformats ist in i
 abrufbar unter www.ferd-net.de.
  
 Im Einzelnen schließt die Nutzungsgewährung ein: 
-================================================
+=====================================
  
 FeRD räumt eine Lizenz für die Nutzung des urheberrechtlich geschützten ZUGFeRD Datenformats in der jeweils 
 geltenden und akzeptierten Fassung (www.ferd-net.de) ein. 
@@ -46,7 +46,7 @@ Kosten, Verluste bzw. Schäden hätte normalerweise vorhergesehen werden können
 -->
 <!--
 Right of use 
-ZUGFeRD Data format version 2.5.0, June 30th, 2026
+ZUGFeRD Data format version 2.6.0, December 2, 2026
  
 The purpose of the Forum elektronische Rechnung Deutschland (FeRD), which was founded on March 31, 2010 under the 
 umbrella of Arbeitsgemeinschaft für wirtschaftliche Verwaltung e. V., is, among other things, to create and specify an 
@@ -97,10 +97,10 @@ costs, losses or damages could normally have been foreseen.
     <ram:ID>6069999998</ram:ID>
     <ram:TypeCode>380</ram:TypeCode>
     <ram:IssueDateTime>
-      <udt:DateTimeString format="102">20260130</udt:DateTimeString>
+      <udt:DateTimeString format="102">20270130</udt:DateTimeString>
     </ram:IssueDateTime>
     <ram:IncludedNote>
-      <ram:Content>Geschäftsführer: Herr Geschäftsführer , Musterlieferant GmbH etc. </ram:Content>
+      <ram:Content>Geschäftsführer: Herr Geschäftsführer; Unternehmen: Musterlieferant GmbH etc. </ram:Content>
       <ram:SubjectCode>REG</ram:SubjectCode>
     </ram:IncludedNote>
     <ram:IncludedNote>
@@ -108,7 +108,7 @@ costs, losses or damages could normally have been foreseen.
       <ram:SubjectCode>AAI</ram:SubjectCode>
     </ram:IncludedNote>
     <ram:IncludedNote>
-      <ram:Content>ZUGFeRD vers 2.5.0 EN16931</ram:Content>
+      <ram:Content>ZUGFeRD vers 2.6.0 EN16931</ram:Content>
       <ram:SubjectCode>ACB</ram:SubjectCode>
     </ram:IncludedNote>
     <ram:IncludedNote>
@@ -122,7 +122,7 @@ costs, losses or damages could normally have been foreseen.
         <ram:LineID>000001</ram:LineID>
       </ram:AssociatedDocumentLineDocument>
       <ram:SpecifiedTradeProduct>
-        <ram:GlobalID schemeID="0160">4061234567891</ram:GlobalID>
+        <ram:GlobalID schemeID="0160">4061234567895</ram:GlobalID>
         <ram:SellerAssignedID>123456</ram:SellerAssignedID>
         <ram:Name>TLA-LED-3XAAA</ram:Name>
         <ram:Description>Taschenlampe LED spezial</ram:Description>
@@ -148,7 +148,7 @@ costs, losses or damages could normally have been foreseen.
         </ram:ApplicableTradeTax>
         <ram:BillingSpecifiedPeriod>
           <ram:EndDateTime>
-            <udt:DateTimeString format="102">20260331</udt:DateTimeString>
+            <udt:DateTimeString format="102">20270331</udt:DateTimeString>
           </ram:EndDateTime>
         </ram:BillingSpecifiedPeriod>
         <ram:SpecifiedTradeSettlementLineMonetarySummation>
@@ -177,7 +177,7 @@ costs, losses or damages could normally have been foreseen.
           <ram:CountryID>DE</ram:CountryID>
         </ram:PostalTradeAddress>
         <ram:URIUniversalCommunication>
-          <ram:URIID schemeID="0088">info@firma.de</ram:URIID>
+          <ram:URIID schemeID="EM">info@firma.de</ram:URIID>
         </ram:URIUniversalCommunication>
         <ram:SpecifiedTaxRegistration>
           <ram:ID schemeID="FC">99999/22222</ram:ID>
@@ -248,9 +248,9 @@ costs, losses or damages could normally have been foreseen.
         <ram:RateApplicablePercent>0.00</ram:RateApplicablePercent>
       </ram:ApplicableTradeTax>
       <ram:SpecifiedTradePaymentTerms>
-        <ram:Description>Bis zum 14.02.2026 erhalten Sie 2,000 % Skonto Bis zum 01.03.2026 erhalten Sie 1,500 % Skonto Bis zum 31.03.2026 ohne Abzug</ram:Description>
+        <ram:Description>Bis zum 14.02.2027 erhalten Sie 2,000 % Skonto Bis zum 01.03.2027 erhalten Sie 1,500 % Skonto Bis zum 31.03.2027 ohne Abzug</ram:Description>
         <ram:DueDateDateTime>
-          <udt:DateTimeString format="102">20260331</udt:DateTimeString>
+          <udt:DateTimeString format="102">20270331</udt:DateTimeString>
         </ram:DueDateDateTime>
       </ram:SpecifiedTradePaymentTerms>
       <ram:SpecifiedTradeSettlementHeaderMonetarySummation>

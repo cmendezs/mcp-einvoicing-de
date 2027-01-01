@@ -24,7 +24,13 @@ from mcp_einvoicing_core.wire_formats import (
 from mcp_einvoicing_core.xml_utils import safe_fromstring
 
 from mcp_einvoicing_de.models.xrechnung import XRechnungInvoice, XRechnungSyntax
-from mcp_einvoicing_de.models.zugferd import ZUGFeRDInvoice, ZUGFeRDParty, ZUGFeRDProfile
+from mcp_einvoicing_de.models.zugferd import (
+    ACCOUNTING_AID_PROFILES,
+    ACCOUNTING_AID_TYPE_CODE,
+    ZUGFeRDInvoice,
+    ZUGFeRDParty,
+    ZUGFeRDProfile,
+)
 
 # CII / UBL namespaces. Kept locally to avoid importing private constants from
 # mcp_einvoicing_core.wire_formats.
@@ -55,6 +61,30 @@ def _is_leitweg_address(party: ZUGFeRDParty) -> bool:
     return (
         party.electronic_address == party.leitweg_id
         and party.electronic_address_scheme == _LEITWEG_EAS
+    )
+
+
+def has_german_party(invoice: ZUGFeRDInvoice) -> bool:
+    """Return True when the seller or the buyer is located in Germany."""
+    return "DE" in (invoice.seller.address.country_code, invoice.buyer.address.country_code)
+
+
+def _check_type_code(invoice: ZUGFeRDInvoice) -> None:
+    """Apply the German use of BT-3 751 (Factur-X 1.10 ch. 5.3.3)."""
+    if not has_german_party(invoice):
+        return
+    accounting_aid = invoice.profile in ACCOUNTING_AID_PROFILES
+    if accounting_aid == (invoice.invoice_type_code == ACCOUNTING_AID_TYPE_CODE):
+        return
+    if accounting_aid:
+        raise DocumentGenerationError(
+            f"invoice_type_code {invoice.invoice_type_code!r}: in Germany the "
+            f"{invoice.profile.name} profile takes type code {ACCOUNTING_AID_TYPE_CODE} only. "
+            "State a credit note with negative quantities and amounts."
+        )
+    raise DocumentGenerationError(
+        f"invoice_type_code {ACCOUNTING_AID_TYPE_CODE} is only allowed in the MINIMUM and "
+        f"BASIC WL profiles, not in {invoice.profile.name}."
     )
 
 
@@ -145,6 +175,7 @@ def _prepare(invoice: ZUGFeRDInvoice, syntax: XRechnungSyntax) -> ZUGFeRDInvoice
     if refused:
         details = "; ".join(f"{name}: {reason}" for name, reason in refused.items())
         raise DocumentGenerationError(f"Cannot write these fields to {syntax.value}: {details}.")
+    _check_type_code(invoice)
     if invoice.buyer.leitweg_id and invoice.buyer_reference is None:
         return invoice.model_copy(update={"buyer_reference": invoice.buyer.leitweg_id})
     return invoice

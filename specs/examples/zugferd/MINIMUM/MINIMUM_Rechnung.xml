@@ -97,7 +97,7 @@ costs, losses or damages could normally have been foreseen.
     <ram:ID>471102</ram:ID>
     <ram:TypeCode>380</ram:TypeCode>
     <ram:IssueDateTime>
-      <udt:DateTimeString format="102">20200305</udt:DateTimeString>
+      <udt:DateTimeString format="102">20270305</udt:DateTimeString>
     </ram:IssueDateTime>
   </rsm:ExchangedDocument>
   <rsm:SupplyChainTradeTransaction>
@@ -111,7 +111,7 @@ costs, losses or damages could normally have been foreseen.
           <ram:ID schemeID="FC">201/113/40209</ram:ID>
         </ram:SpecifiedTaxRegistration>
         <ram:SpecifiedTaxRegistration>
-          <ram:ID schemeID="VA">DE123456789</ram:ID>
+          <ram:ID schemeID="VA">DE123456788</ram:ID>
         </ram:SpecifiedTaxRegistration>
       </ram:SellerTradeParty>
       <ram:BuyerTradeParty>

@@ -2,10 +2,10 @@
 <!--English disclaimer below.-->
 <!--
 Nutzungsrechte 
-ZUGFeRD Datenformat Version 2.5.0, 30.06.2026
-Beispiel Version 30.06.2026
+ZUGFeRD Datenformat Version 2.6.0, 02.12.2026
+Beispiel Version 02.12.2026
  
-Zweck des Forums elektronische Rechnung Deutschland FeRD, welches am 31. März 2010 unter der Arbeitsgemeinschaft für 
+Zweck des Forums elektronisch Rechnung Deutschland, welches am 31. März 2010 unter der Arbeitsgemeinschaft für 
 wirtschaftliche Verwaltung e. V. gegründet wurde, ist u. a. die Schaffung und Spezifizierung eines offenen Datenformats 
 für strukturierten elektronischen Datenaustausch auf der Grundlage offener und nicht diskriminierender, standardisierter 
 Technologien („ZUGFeRD Datenformat“).
@@ -19,7 +19,7 @@ Die Spezifikation des FeRD zur Implementierung des ZUGFeRD Datenformats ist in i
 abrufbar unter www.ferd-net.de.
  
 Im Einzelnen schließt die Nutzungsgewährung ein: 
-================================================
+=====================================
  
 FeRD räumt eine Lizenz für die Nutzung des urheberrechtlich geschützten ZUGFeRD Datenformats in der jeweils 
 geltenden und akzeptierten Fassung (www.ferd-net.de) ein. 
@@ -46,7 +46,7 @@ Kosten, Verluste bzw. Schäden hätte normalerweise vorhergesehen werden können
 -->
 <!--
 Right of use 
-ZUGFeRD Data format version 2.5.0, June 30th, 2026
+ZUGFeRD Data format version 2.6.0, December 2, 2026
  
 The purpose of the Forum elektronische Rechnung Deutschland (FeRD), which was founded on March 31, 2010 under the 
 umbrella of Arbeitsgemeinschaft für wirtschaftliche Verwaltung e. V., is, among other things, to create and specify an 
@@ -98,14 +98,23 @@ costs, losses or damages could normally have been foreseen.
     <ram:Name>RECHNUNG</ram:Name>
     <ram:TypeCode>380</ram:TypeCode>
     <ram:IssueDateTime>
-      <udt:DateTimeString format="102">20260827</udt:DateTimeString>
+      <udt:DateTimeString format="102">20270827</udt:DateTimeString>
     </ram:IssueDateTime>
     <ram:IncludedNote>
-      <ram:Content>Bank: LBBW Stuttgart IBAN: DE75512108001245126199 BIC / Swift-Code: SOLADEST600</ram:Content>
+      <ram:Content>Bank: LBBW Stuttgart; IBAN: DE75512108001245126199; BIC: SOLADEST600</ram:Content>
       <ram:SubjectCode>REG</ram:SubjectCode>
     </ram:IncludedNote>
     <ram:IncludedNote>
-      <ram:Content>Lieferant GmbH &amp; Co. KG - 98765 Lieferantenstadt - T +49 (0)7891 11-0 - F +49(0)7891 11-1000 - info@lieferant.com - www.lieferant.com Hausanschrift: Lieferanten-Strasse 12-17 - 98765 Lieferantenstadt - Sitz Lieferantenstadt, Amtsgericht Stuttgart HRA 123456 Geschäftsführer: </ram:Content>
+      <ram:Content>Lieferant GmbH &amp; Co. KG
+Adresse: 98765 Lieferantenstadt
+Telefon: +49 (0)7891 11-0
+Fax: +49(0)7891 11-1000
+E-Mail: info@lieferant.com
+Website: www.lieferant.com
+Hausanschrift: Lieferanten-Strasse 12-17, 98765 Lieferantenstadt
+Sitz: Lieferantenstadt
+RegisterID: Stuttgart, HRA, 123456
+Geschäftsführer:</ram:Content>
       <ram:SubjectCode>REG</ram:SubjectCode>
     </ram:IncludedNote>
     <ram:IncludedNote>
@@ -117,11 +126,11 @@ costs, losses or damages could normally have been foreseen.
       <ram:SubjectCode>AAI</ram:SubjectCode>
     </ram:IncludedNote>
     <ram:IncludedNote>
-      <ram:Content>Zahlungsavis/Aufstellung/Auflistung zur Zahlung bitte an: E-mail: zahlungseingang@lieferant.com oder Fax +49 7891 11-59333</ram:Content>
+      <ram:Content>Zahlungsavis/Aufstellung/Auflistung zur Zahlung bitte an: E-Mail: zahlungseingang@lieferant.com; Fax: +49 7891 11-59333</ram:Content>
       <ram:SubjectCode>PMT</ram:SubjectCode>
     </ram:IncludedNote>
     <ram:IncludedNote>
-      <ram:Content>ZUGFeRD vers 2.5.0 Extended</ram:Content>
+      <ram:Content>ZUGFeRD vers 2.6.0 Extended</ram:Content>
       <ram:SubjectCode>ACB</ram:SubjectCode>
     </ram:IncludedNote>
     <ram:IncludedNote>
@@ -135,7 +144,7 @@ costs, losses or damages could normally have been foreseen.
         <ram:LineID>000001</ram:LineID>
       </ram:AssociatedDocumentLineDocument>
       <ram:SpecifiedTradeProduct>
-        <ram:GlobalID schemeID="0160">7711231873598</ram:GlobalID>
+        <ram:GlobalID schemeID="0160">7711231873594</ram:GlobalID>
         <ram:SellerAssignedID>9999999 25</ram:SellerAssignedID>
         <ram:Name>GWDSTG-DIN976-A-4.8 M4</ram:Name>
         <ram:Description>Gewindestange</ram:Description>
@@ -144,7 +153,7 @@ costs, losses or damages could normally have been foreseen.
         <ram:BuyerOrderReferencedDocument>
           <ram:IssuerAssignedID>Abholung 1</ram:IssuerAssignedID>
           <ram:FormattedIssueDateTime>
-            <qdt:DateTimeString format="102">20260827</qdt:DateTimeString>
+            <qdt:DateTimeString format="102">20270827</qdt:DateTimeString>
           </ram:FormattedIssueDateTime>
         </ram:BuyerOrderReferencedDocument>
         <ram:GrossPriceProductTradePrice>
@@ -172,7 +181,7 @@ costs, losses or damages could normally have been foreseen.
           <ram:IssuerAssignedID>8408230045</ram:IssuerAssignedID>
           <ram:LineID>000010</ram:LineID>
           <ram:FormattedIssueDateTime>
-            <qdt:DateTimeString format="102">20260827</qdt:DateTimeString>
+            <qdt:DateTimeString format="102">20270827</qdt:DateTimeString>
           </ram:FormattedIssueDateTime>
         </ram:DeliveryNoteReferencedDocument>
       </ram:SpecifiedLineTradeDelivery>
@@ -184,7 +193,7 @@ costs, losses or damages could normally have been foreseen.
         </ram:ApplicableTradeTax>
         <ram:BillingSpecifiedPeriod>
           <ram:EndDateTime>
-            <udt:DateTimeString format="102">20260827</udt:DateTimeString>
+            <udt:DateTimeString format="102">20270827</udt:DateTimeString>
           </ram:EndDateTime>
         </ram:BillingSpecifiedPeriod>
         <ram:SpecifiedTradeSettlementLineMonetarySummation>
@@ -203,7 +212,7 @@ costs, losses or damages could normally have been foreseen.
         <ram:LineID>000002</ram:LineID>
       </ram:AssociatedDocumentLineDocument>
       <ram:SpecifiedTradeProduct>
-        <ram:GlobalID schemeID="0160">7748539263943</ram:GlobalID>
+        <ram:GlobalID schemeID="0160">7748539263949</ram:GlobalID>
         <ram:SellerAssignedID>88888888888 150</ram:SellerAssignedID>
         <ram:BuyerAssignedID>KD-MAT POS 1 BT-156</ram:BuyerAssignedID>
         <ram:Name>MUELLSACK-EXTRASTARK</ram:Name>
@@ -213,7 +222,7 @@ costs, losses or damages could normally have been foreseen.
         <ram:BuyerOrderReferencedDocument>
           <ram:IssuerAssignedID>Abholung 1</ram:IssuerAssignedID>
           <ram:FormattedIssueDateTime>
-            <qdt:DateTimeString format="102">20260827</qdt:DateTimeString>
+            <qdt:DateTimeString format="102">20270827</qdt:DateTimeString>
           </ram:FormattedIssueDateTime>
         </ram:BuyerOrderReferencedDocument>
         <ram:GrossPriceProductTradePrice>
@@ -231,7 +240,7 @@ costs, losses or damages could normally have been foreseen.
           <ram:IssuerAssignedID>8408230045</ram:IssuerAssignedID>
           <ram:LineID>000020</ram:LineID>
           <ram:FormattedIssueDateTime>
-            <qdt:DateTimeString format="102">20260827</qdt:DateTimeString>
+            <qdt:DateTimeString format="102">20270827</qdt:DateTimeString>
           </ram:FormattedIssueDateTime>
         </ram:DeliveryNoteReferencedDocument>
       </ram:SpecifiedLineTradeDelivery>
@@ -243,7 +252,7 @@ costs, losses or damages could normally have been foreseen.
         </ram:ApplicableTradeTax>
         <ram:BillingSpecifiedPeriod>
           <ram:EndDateTime>
-            <udt:DateTimeString format="102">20260827</udt:DateTimeString>
+            <udt:DateTimeString format="102">20270827</udt:DateTimeString>
           </ram:EndDateTime>
         </ram:BillingSpecifiedPeriod>
         <ram:SpecifiedTradeSettlementLineMonetarySummation>
@@ -262,7 +271,7 @@ costs, losses or damages could normally have been foreseen.
         <ram:LineID>000003</ram:LineID>
       </ram:AssociatedDocumentLineDocument>
       <ram:SpecifiedTradeProduct>
-        <ram:GlobalID schemeID="0160">7738898142591</ram:GlobalID>
+        <ram:GlobalID schemeID="0160">7738898142597</ram:GlobalID>
         <ram:SellerAssignedID>77777777777 200</ram:SellerAssignedID>
         <ram:Name>Schraube spezial 10 x 100</ram:Name>
         <ram:Description>Schraube Rahmen</ram:Description>
@@ -271,7 +280,7 @@ costs, losses or damages could normally have been foreseen.
         <ram:BuyerOrderReferencedDocument>
           <ram:IssuerAssignedID>Abholung 2</ram:IssuerAssignedID>
           <ram:FormattedIssueDateTime>
-            <qdt:DateTimeString format="102">20260827</qdt:DateTimeString>
+            <qdt:DateTimeString format="102">20270827</qdt:DateTimeString>
           </ram:FormattedIssueDateTime>
         </ram:BuyerOrderReferencedDocument>
         <ram:GrossPriceProductTradePrice>
@@ -299,7 +308,7 @@ costs, losses or damages could normally have been foreseen.
           <ram:IssuerAssignedID>8408230046</ram:IssuerAssignedID>
           <ram:LineID>000010</ram:LineID>
           <ram:FormattedIssueDateTime>
-            <qdt:DateTimeString format="102">20260827</qdt:DateTimeString>
+            <qdt:DateTimeString format="102">20270827</qdt:DateTimeString>
           </ram:FormattedIssueDateTime>
         </ram:DeliveryNoteReferencedDocument>
       </ram:SpecifiedLineTradeDelivery>
@@ -311,7 +320,7 @@ costs, losses or damages could normally have been foreseen.
         </ram:ApplicableTradeTax>
         <ram:BillingSpecifiedPeriod>
           <ram:EndDateTime>
-            <udt:DateTimeString format="102">20260827</udt:DateTimeString>
+            <udt:DateTimeString format="102">20270827</udt:DateTimeString>
           </ram:EndDateTime>
         </ram:BillingSpecifiedPeriod>
         <ram:SpecifiedTradeSettlementLineMonetarySummation>
@@ -333,7 +342,7 @@ costs, losses or damages could normally have been foreseen.
         </ram:IncludedNote>
       </ram:AssociatedDocumentLineDocument>
       <ram:SpecifiedTradeProduct>
-        <ram:GlobalID schemeID="0160">7711231333337</ram:GlobalID>
+        <ram:GlobalID schemeID="0160">7711231333333</ram:GlobalID>
         <ram:SellerAssignedID>6666666 100</ram:SellerAssignedID>
         <ram:BuyerAssignedID>KD-MAT POS 1 BT-156</ram:BuyerAssignedID>
         <ram:Name>MUTTER-6KT-DIN934-M6</ram:Name>
@@ -343,7 +352,7 @@ costs, losses or damages could normally have been foreseen.
         <ram:BuyerOrderReferencedDocument>
           <ram:IssuerAssignedID>Abholung 2</ram:IssuerAssignedID>
           <ram:FormattedIssueDateTime>
-            <qdt:DateTimeString format="102">20260827</qdt:DateTimeString>
+            <qdt:DateTimeString format="102">20270827</qdt:DateTimeString>
           </ram:FormattedIssueDateTime>
         </ram:BuyerOrderReferencedDocument>
         <ram:GrossPriceProductTradePrice>
@@ -361,7 +370,7 @@ costs, losses or damages could normally have been foreseen.
           <ram:IssuerAssignedID>8408230046</ram:IssuerAssignedID>
           <ram:LineID>000020</ram:LineID>
           <ram:FormattedIssueDateTime>
-            <qdt:DateTimeString format="102">20260827</qdt:DateTimeString>
+            <qdt:DateTimeString format="102">20270827</qdt:DateTimeString>
           </ram:FormattedIssueDateTime>
         </ram:DeliveryNoteReferencedDocument>
       </ram:SpecifiedLineTradeDelivery>
@@ -373,7 +382,7 @@ costs, losses or damages could normally have been foreseen.
         </ram:ApplicableTradeTax>
         <ram:BillingSpecifiedPeriod>
           <ram:EndDateTime>
-            <udt:DateTimeString format="102">20260827</udt:DateTimeString>
+            <udt:DateTimeString format="102">20270827</udt:DateTimeString>
           </ram:EndDateTime>
         </ram:BillingSpecifiedPeriod>
         <ram:SpecifiedTradeSettlementLineMonetarySummation>
@@ -392,7 +401,7 @@ costs, losses or damages could normally have been foreseen.
         <ram:LineID>000005</ram:LineID>
       </ram:AssociatedDocumentLineDocument>
       <ram:SpecifiedTradeProduct>
-        <ram:GlobalID schemeID="0160">7711231333498</ram:GlobalID>
+        <ram:GlobalID schemeID="0160">7711231333494</ram:GlobalID>
         <ram:SellerAssignedID>5555555 100</ram:SellerAssignedID>
         <ram:BuyerAssignedID>KD-MAT POS 2 BT-156</ram:BuyerAssignedID>
         <ram:Name>MUTTER-6KT-DIN934-M8</ram:Name>
@@ -402,7 +411,7 @@ costs, losses or damages could normally have been foreseen.
         <ram:BuyerOrderReferencedDocument>
           <ram:IssuerAssignedID>Abholung 2</ram:IssuerAssignedID>
           <ram:FormattedIssueDateTime>
-            <qdt:DateTimeString format="102">20260827</qdt:DateTimeString>
+            <qdt:DateTimeString format="102">20270827</qdt:DateTimeString>
           </ram:FormattedIssueDateTime>
         </ram:BuyerOrderReferencedDocument>
         <ram:GrossPriceProductTradePrice>
@@ -420,7 +429,7 @@ costs, losses or damages could normally have been foreseen.
           <ram:IssuerAssignedID>8408230046</ram:IssuerAssignedID>
           <ram:LineID>000030</ram:LineID>
           <ram:FormattedIssueDateTime>
-            <qdt:DateTimeString format="102">20260827</qdt:DateTimeString>
+            <qdt:DateTimeString format="102">20270827</qdt:DateTimeString>
           </ram:FormattedIssueDateTime>
         </ram:DeliveryNoteReferencedDocument>
       </ram:SpecifiedLineTradeDelivery>
@@ -432,7 +441,7 @@ costs, losses or damages could normally have been foreseen.
         </ram:ApplicableTradeTax>
         <ram:BillingSpecifiedPeriod>
           <ram:EndDateTime>
-            <udt:DateTimeString format="102">20260827</udt:DateTimeString>
+            <udt:DateTimeString format="102">20270827</udt:DateTimeString>
           </ram:EndDateTime>
         </ram:BillingSpecifiedPeriod>
         <ram:SpecifiedTradeSettlementLineMonetarySummation>
@@ -451,7 +460,7 @@ costs, losses or damages could normally have been foreseen.
         <ram:LineID>000006</ram:LineID>
       </ram:AssociatedDocumentLineDocument>
       <ram:SpecifiedTradeProduct>
-        <ram:GlobalID schemeID="0160">7748539263943</ram:GlobalID>
+        <ram:GlobalID schemeID="0160">7748539263949</ram:GlobalID>
         <ram:SellerAssignedID>88888888888 150</ram:SellerAssignedID>
         <ram:BuyerAssignedID>KD-MAT POS 1 BT-156</ram:BuyerAssignedID>
         <ram:Name>MUELLSACK-EXTRASTARK</ram:Name>
@@ -461,7 +470,7 @@ costs, losses or damages could normally have been foreseen.
         <ram:BuyerOrderReferencedDocument>
           <ram:IssuerAssignedID>Abholung 3</ram:IssuerAssignedID>
           <ram:FormattedIssueDateTime>
-            <qdt:DateTimeString format="102">20260827</qdt:DateTimeString>
+            <qdt:DateTimeString format="102">20270827</qdt:DateTimeString>
           </ram:FormattedIssueDateTime>
         </ram:BuyerOrderReferencedDocument>
         <ram:GrossPriceProductTradePrice>
@@ -489,7 +498,7 @@ costs, losses or damages could normally have been foreseen.
           <ram:IssuerAssignedID>8408230047</ram:IssuerAssignedID>
           <ram:LineID>000010</ram:LineID>
           <ram:FormattedIssueDateTime>
-            <qdt:DateTimeString format="102">20260827</qdt:DateTimeString>
+            <qdt:DateTimeString format="102">20270827</qdt:DateTimeString>
           </ram:FormattedIssueDateTime>
         </ram:DeliveryNoteReferencedDocument>
       </ram:SpecifiedLineTradeDelivery>
@@ -501,7 +510,7 @@ costs, losses or damages could normally have been foreseen.
         </ram:ApplicableTradeTax>
         <ram:BillingSpecifiedPeriod>
           <ram:EndDateTime>
-            <udt:DateTimeString format="102">20260827</udt:DateTimeString>
+            <udt:DateTimeString format="102">20270827</udt:DateTimeString>
           </ram:EndDateTime>
         </ram:BillingSpecifiedPeriod>
         <ram:SpecifiedTradeSettlementLineMonetarySummation>
@@ -520,7 +529,7 @@ costs, losses or damages could normally have been foreseen.
         <ram:LineID>000007</ram:LineID>
       </ram:AssociatedDocumentLineDocument>
       <ram:SpecifiedTradeProduct>
-        <ram:GlobalID schemeID="0160">7765233128651</ram:GlobalID>
+        <ram:GlobalID schemeID="0160">7765233128657</ram:GlobalID>
         <ram:SellerAssignedID>44444444444 10</ram:SellerAssignedID>
         <ram:Name>KAFFEE-1KG</ram:Name>
         <ram:Description>Kaffee</ram:Description>
@@ -529,7 +538,7 @@ costs, losses or damages could normally have been foreseen.
         <ram:BuyerOrderReferencedDocument>
           <ram:IssuerAssignedID>Abholung 3</ram:IssuerAssignedID>
           <ram:FormattedIssueDateTime>
-            <qdt:DateTimeString format="102">20260827</qdt:DateTimeString>
+            <qdt:DateTimeString format="102">20270827</qdt:DateTimeString>
           </ram:FormattedIssueDateTime>
         </ram:BuyerOrderReferencedDocument>
         <ram:GrossPriceProductTradePrice>
@@ -547,7 +556,7 @@ costs, losses or damages could normally have been foreseen.
           <ram:IssuerAssignedID>8408230047</ram:IssuerAssignedID>
           <ram:LineID>000020</ram:LineID>
           <ram:FormattedIssueDateTime>
-            <qdt:DateTimeString format="102">20260827</qdt:DateTimeString>
+            <qdt:DateTimeString format="102">20270827</qdt:DateTimeString>
           </ram:FormattedIssueDateTime>
         </ram:DeliveryNoteReferencedDocument>
       </ram:SpecifiedLineTradeDelivery>
@@ -559,7 +568,7 @@ costs, losses or damages could normally have been foreseen.
         </ram:ApplicableTradeTax>
         <ram:BillingSpecifiedPeriod>
           <ram:EndDateTime>
-            <udt:DateTimeString format="102">20260827</udt:DateTimeString>
+            <udt:DateTimeString format="102">20270827</udt:DateTimeString>
           </ram:EndDateTime>
         </ram:BillingSpecifiedPeriod>
         <ram:SpecifiedTradeSettlementLineMonetarySummation>
@@ -577,7 +586,7 @@ costs, losses or damages could normally have been foreseen.
       <ram:BuyerReference>BUYERREFERENCE BT-10</ram:BuyerReference>
       <ram:SellerTradeParty>
         <ram:ID>10737</ram:ID>
-        <ram:GlobalID schemeID="0088">0001231000000</ram:GlobalID>
+        <ram:GlobalID schemeID="0088">0001231000005</ram:GlobalID>
         <ram:Name>Lieferant GmbH &amp; Co. KG</ram:Name>
         <ram:DefinedTradeContact>
           <ram:PersonName>Tim Mustermann</ram:PersonName>
@@ -642,7 +651,7 @@ costs, losses or damages could normally have been foreseen.
       </ram:ShipToTradeParty>
       <ram:ActualDeliverySupplyChainEvent>
         <ram:OccurrenceDateTime>
-          <udt:DateTimeString format="102">20260827</udt:DateTimeString>
+          <udt:DateTimeString format="102">20270827</udt:DateTimeString>
         </ram:OccurrenceDateTime>
       </ram:ActualDeliverySupplyChainEvent>
     </ram:ApplicableHeaderTradeDelivery>
@@ -674,10 +683,10 @@ costs, losses or damages could normally have been foreseen.
         <ram:RateApplicablePercent>7.00</ram:RateApplicablePercent>
       </ram:ApplicableTradeTax>
       <ram:SpecifiedTradePaymentTerms>
-        <ram:Description>Bis zum 06.09.2026 erhalten Sie 2,000 % Skonto</ram:Description>
+        <ram:Description>Bis zum 06.09.2027 erhalten Sie 2,000 % Skonto</ram:Description>
         <ram:ApplicableTradePaymentDiscountTerms>
           <ram:BasisDateTime>
-            <udt:DateTimeString format="102">20260827</udt:DateTimeString>
+            <udt:DateTimeString format="102">20270827</udt:DateTimeString>
           </ram:BasisDateTime>
           <ram:BasisPeriodMeasure unitCode="DAY">10</ram:BasisPeriodMeasure>
           <ram:BasisAmount>655.38</ram:BasisAmount>
@@ -686,9 +695,9 @@ costs, losses or damages could normally have been foreseen.
         </ram:ApplicableTradePaymentDiscountTerms>
       </ram:SpecifiedTradePaymentTerms>
       <ram:SpecifiedTradePaymentTerms>
-        <ram:Description>Bis zum 16.09.2026 ohne Abzug</ram:Description>
+        <ram:Description>Bis zum 16.09.2027 ohne Abzug</ram:Description>
         <ram:DueDateDateTime>
-          <udt:DateTimeString format="102">20260916</udt:DateTimeString>
+          <udt:DateTimeString format="102">20270916</udt:DateTimeString>
         </ram:DueDateDateTime>
       </ram:SpecifiedTradePaymentTerms>
       <ram:SpecifiedTradeSettlementHeaderMonetarySummation>

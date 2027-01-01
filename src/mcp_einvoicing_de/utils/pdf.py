@@ -5,11 +5,13 @@ full ISO 19005-3 level B conformance: XMP pdfaid metadata, sRGB OutputIntent wit
 embedded ICC profile, font embedding, and deterministic /ID trailer.
 embed_xml_in_pdf() attaches the ZUGFeRD XML to the PDF using the core PDFEmbedder.
 
-The AFRelationship for the ZUGFeRD XML attachment is "Alternative" per FeRD
-Factur-X 1.08 §6.1; the embedded XML filename is "factur-x.xml" per the same
-section. The Factur-X XMP ConformanceLevel string is the profile name with a
-space replacing the underscore (e.g. "EN 16931", "BASIC WL"), per FeRD
-Factur-X 1.08 §6.2.2.
+Per Factur-X 1.10 / ZUGFeRD 2.6 (ch. 5.3.1, 6.2, 6.6.1 and 7.7):
+
+- AFRelationship is "Alternative", except "Data" for MINIMUM and BASIC WL.
+- The embedded file is "factur-x.xml", except "xrechnung.xml" for XRECHNUNG.
+- fx:Version is "1.0", except the XRechnung version "3.0" for XRECHNUNG.
+- The XMP ConformanceLevel string is the profile name with a space replacing the
+  underscore (e.g. "EN 16931", "BASIC WL").
 """
 
 from __future__ import annotations
@@ -29,7 +31,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 # Map ZUGFeRDProfile enum names → Factur-X XMP ConformanceLevel string
-# (FeRD Factur-X 1.08 §6.2.2 table).
+# (Factur-X 1.10 ch. 6.3).
 _PROFILE_CONFORMANCE: dict[str, str] = {
     "MINIMUM": "MINIMUM",
     "BASIC_WL": "BASIC WL",
@@ -38,6 +40,9 @@ _PROFILE_CONFORMANCE: dict[str, str] = {
     "EXTENDED": "EXTENDED",
     "XRECHNUNG": "XRECHNUNG",
 }
+
+
+_DATA_PROFILES = frozenset({"MINIMUM", "BASIC_WL"})
 
 
 _ICC_RESOURCE = "sRGB_IEC61966-2-1.icc"
@@ -238,12 +243,15 @@ def embed_xml_in_pdf(
     """
     from mcp_einvoicing_core.pdf import PDFEmbedder
 
-    xmp_profile = _PROFILE_CONFORMANCE.get(profile_name.upper(), profile_name)
+    name = profile_name.upper()
+    xmp_profile = _PROFILE_CONFORMANCE.get(name, profile_name)
+    xrechnung = name == "XRECHNUNG"
 
     return PDFEmbedder.embed(
         pdf_bytes=pdf_bytes,
         xml_bytes=xml_bytes,
-        filename="factur-x.xml",
-        afrelationship="Alternative",
+        filename="xrechnung.xml" if xrechnung else "factur-x.xml",
+        afrelationship="Data" if name in _DATA_PROFILES else "Alternative",
         xmp_profile=xmp_profile,
+        xmp_version="3.0" if xrechnung else "1.0",
     )

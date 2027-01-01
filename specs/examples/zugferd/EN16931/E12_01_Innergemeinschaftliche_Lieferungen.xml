@@ -2,10 +2,10 @@
 <!--English disclaimer below.-->
 <!--
 Nutzungsrechte 
-ZUGFeRD Datenformat Version 2.5.0, 30.06.2026
-Beispiel Version 30.06.2026
+ZUGFeRD Datenformat Version 2.6.0, 02.12.2026
+Beispiel Version 02.12.2026
  
-Zweck des Forums elektronische Rechnung Deutschland FeRD, welches am 31. März 2010 unter der Arbeitsgemeinschaft für 
+Zweck des Forums elektronisch Rechnung Deutschland, welches am 31. März 2010 unter der Arbeitsgemeinschaft für 
 wirtschaftliche Verwaltung e. V. gegründet wurde, ist u. a. die Schaffung und Spezifizierung eines offenen Datenformats 
 für strukturierten elektronischen Datenaustausch auf der Grundlage offener und nicht diskriminierender, standardisierter 
 Technologien („ZUGFeRD Datenformat“).
@@ -19,7 +19,7 @@ Die Spezifikation des FeRD zur Implementierung des ZUGFeRD Datenformats ist in i
 abrufbar unter www.ferd-net.de.
  
 Im Einzelnen schließt die Nutzungsgewährung ein: 
-================================================
+=====================================
  
 FeRD räumt eine Lizenz für die Nutzung des urheberrechtlich geschützten ZUGFeRD Datenformats in der jeweils 
 geltenden und akzeptierten Fassung (www.ferd-net.de) ein. 
@@ -46,7 +46,7 @@ Kosten, Verluste bzw. Schäden hätte normalerweise vorhergesehen werden können
 -->
 <!--
 Right of use 
-ZUGFeRD Data format version 2.5.0, June 30th, 2026
+ZUGFeRD Data format version 2.6.0, December 2, 2026
  
 The purpose of the Forum elektronische Rechnung Deutschland (FeRD), which was founded on March 31, 2010 under the 
 umbrella of Arbeitsgemeinschaft für wirtschaftliche Verwaltung e. V., is, among other things, to create and specify an 
@@ -100,13 +100,13 @@ costs, losses or damages could normally have been foreseen.
     <ram:ID>47110818</ram:ID>
     <ram:TypeCode>380</ram:TypeCode>
     <ram:IssueDateTime>
-      <udt:DateTimeString format="102">20260531</udt:DateTimeString>
+      <udt:DateTimeString format="102">20270531</udt:DateTimeString>
     </ram:IssueDateTime>
     <ram:IncludedNote>
       <ram:Content>Mitglieder der Geschäftsleitung:
 Geschäftsführerin: Johanna Musterfrau
 Prokuristin: Isabell Herrlich
-HRB Berlin 13086</ram:Content>
+RegisterID: Berlin, HRB, 13086</ram:Content>
       <ram:SubjectCode>REG</ram:SubjectCode>
     </ram:IncludedNote>
   </rsm:ExchangedDocument>
@@ -129,12 +129,12 @@ HRB Berlin 13086</ram:Content>
           <ram:BasisQuantity unitCode="H87">1</ram:BasisQuantity>
         </ram:GrossPriceProductTradePrice>
         <ram:NetPriceProductTradePrice>
-          <ram:ChargeAmount>100</ram:ChargeAmount>
+          <ram:ChargeAmount>1000</ram:ChargeAmount>
           <ram:BasisQuantity unitCode="H87">1</ram:BasisQuantity>
         </ram:NetPriceProductTradePrice>
       </ram:SpecifiedLineTradeAgreement>
       <ram:SpecifiedLineTradeDelivery>
-        <ram:BilledQuantity unitCode="H87">10</ram:BilledQuantity>
+        <ram:BilledQuantity unitCode="H87">1</ram:BilledQuantity>
       </ram:SpecifiedLineTradeDelivery>
       <ram:SpecifiedLineTradeSettlement>
         <ram:ApplicableTradeTax>
@@ -144,10 +144,10 @@ HRB Berlin 13086</ram:Content>
         </ram:ApplicableTradeTax>
         <ram:BillingSpecifiedPeriod>
           <ram:StartDateTime>
-            <udt:DateTimeString format="102">20260501</udt:DateTimeString>
+            <udt:DateTimeString format="102">20270501</udt:DateTimeString>
           </ram:StartDateTime>
           <ram:EndDateTime>
-            <udt:DateTimeString format="102">20260531</udt:DateTimeString>
+            <udt:DateTimeString format="102">20270531</udt:DateTimeString>
           </ram:EndDateTime>
         </ram:BillingSpecifiedPeriod>
         <ram:SpecifiedTradeSettlementLineMonetarySummation>
@@ -173,12 +173,12 @@ HRB Berlin 13086</ram:Content>
           <ram:BasisQuantity unitCode="H87">1</ram:BasisQuantity>
         </ram:GrossPriceProductTradePrice>
         <ram:NetPriceProductTradePrice>
-          <ram:ChargeAmount>100</ram:ChargeAmount>
+          <ram:ChargeAmount>1000</ram:ChargeAmount>
           <ram:BasisQuantity unitCode="H87">1</ram:BasisQuantity>
         </ram:NetPriceProductTradePrice>
       </ram:SpecifiedLineTradeAgreement>
       <ram:SpecifiedLineTradeDelivery>
-        <ram:BilledQuantity unitCode="H87">10</ram:BilledQuantity>
+        <ram:BilledQuantity unitCode="H87">1</ram:BilledQuantity>
       </ram:SpecifiedLineTradeDelivery>
       <ram:SpecifiedLineTradeSettlement>
         <ram:ApplicableTradeTax>
@@ -188,10 +188,10 @@ HRB Berlin 13086</ram:Content>
         </ram:ApplicableTradeTax>
         <ram:BillingSpecifiedPeriod>
           <ram:StartDateTime>
-            <udt:DateTimeString format="102">20260501</udt:DateTimeString>
+            <udt:DateTimeString format="102">20270501</udt:DateTimeString>
           </ram:StartDateTime>
           <ram:EndDateTime>
-            <udt:DateTimeString format="102">20260531</udt:DateTimeString>
+            <udt:DateTimeString format="102">20270531</udt:DateTimeString>
           </ram:EndDateTime>
         </ram:BillingSpecifiedPeriod>
         <ram:SpecifiedTradeSettlementLineMonetarySummation>
@@ -210,7 +210,7 @@ HRB Berlin 13086</ram:Content>
           <ram:CountryID>GB</ram:CountryID>
         </ram:PostalTradeAddress>
         <ram:SpecifiedTaxRegistration>
-          <ram:ID schemeID="VA">GB123456789</ram:ID>
+          <ram:ID schemeID="VA">GB123456782</ram:ID>
         </ram:SpecifiedTaxRegistration>
       </ram:SellerTradeParty>
       <ram:BuyerTradeParty>
@@ -276,15 +276,15 @@ HRB Berlin 13086</ram:Content>
       </ram:ApplicableTradeTax>
       <ram:BillingSpecifiedPeriod>
         <ram:StartDateTime>
-          <udt:DateTimeString format="102">20260501</udt:DateTimeString>
+          <udt:DateTimeString format="102">20270501</udt:DateTimeString>
         </ram:StartDateTime>
         <ram:EndDateTime>
-          <udt:DateTimeString format="102">20260531</udt:DateTimeString>
+          <udt:DateTimeString format="102">20270531</udt:DateTimeString>
         </ram:EndDateTime>
       </ram:BillingSpecifiedPeriod>
       <ram:SpecifiedTradePaymentTerms>
         <ram:DueDateDateTime>
-          <udt:DateTimeString format="102">20260630</udt:DateTimeString>
+          <udt:DateTimeString format="102">20270630</udt:DateTimeString>
         </ram:DueDateDateTime>
       </ram:SpecifiedTradePaymentTerms>
       <ram:SpecifiedTradeSettlementHeaderMonetarySummation>

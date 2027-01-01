@@ -1,15 +1,15 @@
 """Pydantic models for ZUGFeRD 2.x invoices (all profiles).
 
 Reference: https://www.ferd-net.de/standards/zugferd-2-0/index.html
-Schema source: bundled FeRD/FNFE-MPE release package (ZUGFeRD 2.5.2 / Factur-X 1.09.2,
-effective 2026-09-01), see specs/README.md and specs/documentation/zugferd/
+Schema source: bundled FeRD/FNFE-MPE release package (ZUGFeRD 2.6 / Factur-X 1.10,
+applies from 2027-01-04), see specs/README.md and specs/documentation/zugferd/
 """
 
 from __future__ import annotations
 
 from decimal import ROUND_HALF_UP, Decimal
 from enum import StrEnum
-from typing import Annotated
+from typing import Annotated, Any
 
 from mcp_einvoicing_core import TaxIdentifier
 from mcp_einvoicing_core.en16931 import (
@@ -33,6 +33,21 @@ class ZUGFeRDProfile(StrEnum):
     EN_16931 = "urn:cen.eu:en16931:2017"
     EXTENDED = "urn:cen.eu:en16931:2017#conformant#urn:factur-x.eu:1p0:extended"
     XRECHNUNG = "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0"
+
+
+#: Profiles without the content of a German invoice: accounting aids only, not an E-Rechnung.
+ACCOUNTING_AID_PROFILES: frozenset[ZUGFeRDProfile] = frozenset(
+    {ZUGFeRDProfile.MINIMUM, ZUGFeRDProfile.BASIC_WL}
+)
+
+#: BT-3 that Factur-X 1.10 / ZUGFeRD 2.6 ch. 5.3.3 prescribes for those profiles in Germany,
+#: and forbids for every other profile.
+ACCOUNTING_AID_TYPE_CODE = "751"
+
+NOT_AN_E_RECHNUNG = (
+    "The MINIMUM and BASIC WL profiles are accounting aids (Buchungshilfe). They do not "
+    "meet the German requirements for an invoice and are not an E-Rechnung."
+)
 
 
 class GermanTaxCategory(StrEnum):
@@ -165,6 +180,14 @@ class ZUGFeRDInvoice(EN16931Invoice):
     _allowed_profiles: frozenset[str] = frozenset(  # type: ignore[assignment]
         {e.value for e in ZUGFeRDProfile}
     )
+
+    @model_validator(mode="before")
+    @classmethod
+    def _default_accounting_aid_type_code(cls, data: Any) -> Any:
+        """Default BT-3 to 751 for MINIMUM and BASIC WL; an explicit value is kept."""
+        if isinstance(data, dict) and data.get("profile") in ACCOUNTING_AID_PROFILES:
+            return {"invoice_type_code": ACCOUNTING_AID_TYPE_CODE, **data}
+        return data
 
     profile: ZUGFeRDProfile = Field(  # type: ignore[assignment]
         ..., description="ZUGFeRD profile (BT-24 context parameter)"

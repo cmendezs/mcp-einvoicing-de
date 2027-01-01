@@ -11,7 +11,9 @@ from mcp_einvoicing_de.tools.invoice_convert import invoice_convert
 
 @pytest.fixture()
 def en16931_cii_xml(minimal_invoice: ZUGFeRDInvoice) -> bytes:
-    invoice = minimal_invoice.model_copy(update={"profile": ZUGFeRDProfile.EN_16931})
+    invoice = minimal_invoice.model_copy(
+        update={"profile": ZUGFeRDProfile.EN_16931, "invoice_type_code": "380"}
+    )
     return ZUGFeRDCIISerializer().serialize(invoice, pretty_print=False)
 
 
@@ -40,7 +42,9 @@ class TestInvoiceConvertHandler:
             ZUGFeRDLineItem,
         )
 
-        invoice = minimal_invoice.model_copy(update={"profile": ZUGFeRDProfile.EN_16931})
+        invoice = minimal_invoice.model_copy(
+            update={"profile": ZUGFeRDProfile.EN_16931, "invoice_type_code": "380"}
+        )
         invoice.line_items = [
             ZUGFeRDLineItem(
                 line_id="1",
@@ -65,7 +69,11 @@ class TestInvoiceConvertHandler:
     @pytest.mark.asyncio
     async def test_cross_syntax_cii_to_ubl(self, minimal_invoice: ZUGFeRDInvoice) -> None:
         invoice = minimal_invoice.model_copy(
-            update={"profile": ZUGFeRDProfile.EN_16931, "buyer_reference": "BUYER-REF-001"}
+            update={
+                "profile": ZUGFeRDProfile.EN_16931,
+                "invoice_type_code": "380",
+                "buyer_reference": "BUYER-REF-001",
+            }
         )
         cii_xml = ZUGFeRDCIISerializer().serialize(invoice, pretty_print=False)
         data = await invoice_convert(

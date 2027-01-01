@@ -51,7 +51,7 @@ pip install -e ".[dev]"
 
 | Extra | Purpose | Install |
 |-------|---------|---------|
-| `[xslt2]` | Saxon-HE backend for XSLT 2.0 Schematron stylesheets (FeRD Factur-X 1.09.2 and KoSIT XRechnung 3.0.2). Required for local Schematron validation; lxml supports XSLT 1.0 only. | `pip install mcp-einvoicing-de[xslt2]` |
+| `[xslt2]` | Saxon-HE backend for XSLT 2.0 Schematron stylesheets (FeRD Factur-X 1.10 and KoSIT XRechnung 3.0.2). Required for local Schematron validation; lxml supports XSLT 1.0 only. | `pip install mcp-einvoicing-de[xslt2]` |
 | `[pdf]` | Additional PDF utilities for embedded XML extraction (`pikepdf` is also a base dependency for PDF/A-3 generation). | `pip install mcp-einvoicing-de[pdf]` |
 | `[pymupdf]` | Alternative PDF engine (uses `PyMuPDF`). | `pip install mcp-einvoicing-de[pymupdf]` |
 | `[dev]` | Development tools (pytest, ruff, pre-commit). | `pip install mcp-einvoicing-de[dev]` |
@@ -131,7 +131,7 @@ The file is automatically reloaded on save. You can also open the config via the
 |------|-------------|
 | `invoice_create` | Generate ZUGFeRD or XRechnung XML (CII or UBL). Enforces the §14 Abs. 2 UStG B2B mandate: non-XML output is rejected for DE-prefixed VAT buyers unless `transitional_period_opt_in=True` is set. `output_format='pdf'` produces a PDF/A-3 level B hybrid invoice with sRGB ICC profile, OutputIntent, embedded fonts, and deterministic /ID. |
 | `invoice_validate` | Validate an invoice against EN 16931 and KoSIT rules (BR-DE-\*). Local Schematron validation runs by default (no data leaves your machine); set `cloud_validate=True` or `EINVOICING_DE_KOSIT_ENABLE=1` to opt into KoSIT cloud validation (an endpoint you configure in `EINVOICING_DE_KOSIT_VALIDATOR_URL`) with exponential backoff retry (1s/2s/4s). XSLT 2.0 local validation requires the `[xslt2]` extra. |
-| `invoice_parse` | Extract structured data from ZUGFeRD or XRechnung XML, or from a PDF/A-3 hybrid invoice with embedded `factur-x.xml` / `zugferd-invoice.xml`. |
+| `invoice_parse` | Extract structured data from ZUGFeRD or XRechnung XML, or from a PDF/A-3 hybrid invoice with embedded `factur-x.xml` / `xrechnung.xml` / `zugferd-invoice.xml`. |
 | `invoice_convert` | Convert between ZUGFeRD profiles, swap ZUGFeRD/XRechnung CII headers, or perform cross-syntax CII/UBL conversion via core `convert_wire_format`. |
 | `datev_export` | Export a ZUGFeRD invoice as a DATEV EXTF 700 Buchungsstapel CSV file for import into DATEV accounting software. Defaults to SKR 03 accounts (8400 revenue / 10000 receivable). |
 | `tax_rules` | Query German VAT rules (rates, §13b UStG reverse charge codes, §19 UStG Kleinunternehmer thresholds at JStG 2024 values of €25,000 preceding year / €100,000 current year, exemptions). |
@@ -270,13 +270,15 @@ a German B2G state portal (ZRE/OZG-RE).
 
 | Standard | Version | Profiles / Syntax |
 |----------|---------|-------------------|
-| ZUGFeRD | 2.5.2 | MINIMUM, BASIC WL, BASIC, EN 16931, EXTENDED |
+| ZUGFeRD | 2.6 (Factur-X 1.10) | MINIMUM, BASIC WL, BASIC, EN 16931, EXTENDED |
 | XRechnung | 3.0.2 | CII (Cross Industry Invoice), UBL (Universal Business Language) |
 | KoSIT `xrechnung-schematron` ruleset | 2.6.0 | Validation rules for XRechnung 3.0.2 (separate version axis from the spec itself) |
 | EN 16931 | 2017 | European core data model for electronic invoicing |
 | Peppol BIS | 3.0 | Billing 3.0 (EN 16931-compliant) |
 
 > **Note:** ZUGFeRD 2.x and XRechnung 3.x share the same CII XML syntax at the EN 16931 profile level. Conversion between both formats is therefore possible without data loss. The EXTENDED profile is specific to ZUGFeRD and has no XRechnung equivalent.
+
+> **MINIMUM and BASIC WL are not an E-Rechnung.** In Germany these two profiles are accounting aids (Buchungshilfe) and do not meet the requirements for an invoice. Their invoice type code is 751, set by default, and a credit is stated with negative amounts.
 
 | Resource | Link |
 |----------|------|

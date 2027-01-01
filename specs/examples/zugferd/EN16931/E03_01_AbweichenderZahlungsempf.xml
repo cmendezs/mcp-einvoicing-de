@@ -2,10 +2,10 @@
 <!--English disclaimer below.-->
 <!--
 Nutzungsrechte 
-ZUGFeRD Datenformat Version 2.5.0, 30.06.2026
-Beispiel Version 30.06.2026
+ZUGFeRD Datenformat Version 2.6.0, 02.12.2026
+Beispiel Version 02.12.2026
  
-Zweck des Forums elektronische Rechnung Deutschland FeRD, welches am 31. März 2010 unter der Arbeitsgemeinschaft für 
+Zweck des Forums elektronisch Rechnung Deutschland, welches am 31. März 2010 unter der Arbeitsgemeinschaft für 
 wirtschaftliche Verwaltung e. V. gegründet wurde, ist u. a. die Schaffung und Spezifizierung eines offenen Datenformats 
 für strukturierten elektronischen Datenaustausch auf der Grundlage offener und nicht diskriminierender, standardisierter 
 Technologien („ZUGFeRD Datenformat“).
@@ -19,7 +19,7 @@ Die Spezifikation des FeRD zur Implementierung des ZUGFeRD Datenformats ist in i
 abrufbar unter www.ferd-net.de.
  
 Im Einzelnen schließt die Nutzungsgewährung ein: 
-================================================
+=====================================
  
 FeRD räumt eine Lizenz für die Nutzung des urheberrechtlich geschützten ZUGFeRD Datenformats in der jeweils 
 geltenden und akzeptierten Fassung (www.ferd-net.de) ein. 
@@ -46,7 +46,7 @@ Kosten, Verluste bzw. Schäden hätte normalerweise vorhergesehen werden können
 -->
 <!--
 Right of use 
-ZUGFeRD Data format version 2.5.0, June 30th, 2026
+ZUGFeRD Data format version 2.6.0, December 2, 2026
  
 The purpose of the Forum elektronische Rechnung Deutschland (FeRD), which was founded on March 31, 2010 under the 
 umbrella of Arbeitsgemeinschaft für wirtschaftliche Verwaltung e. V., is, among other things, to create and specify an 
@@ -97,29 +97,29 @@ costs, losses or damages could normally have been foreseen.
     <ram:ID>471102</ram:ID>
     <ram:TypeCode>380</ram:TypeCode>
     <ram:IssueDateTime>
-      <udt:DateTimeString format="102">20260220</udt:DateTimeString>
+      <udt:DateTimeString format="102">20270220</udt:DateTimeString>
     </ram:IssueDateTime>
     <ram:IncludedNote>
-      <ram:Content>Rechnung gemäß Bestellung vom 05.02.2026.</ram:Content>
+      <ram:Content>Rechnung gemäß Bestellung vom 05.02.2027.</ram:Content>
     </ram:IncludedNote>
     <ram:IncludedNote>
       <ram:Content>Es bestehen Rabatt- und Bonusvereinbarungen.</ram:Content>
       <ram:SubjectCode>AAK</ram:SubjectCode>
     </ram:IncludedNote>
     <ram:IncludedNote>
-      <ram:Content>Geschäftsführer: Hans Muster</ram:Content>
+	  <ram:Content>Geschäftsführer: Hans Muster</ram:Content>
       <ram:SubjectCode>REG</ram:SubjectCode>
     </ram:IncludedNote>
-    <ram:IncludedNote>
-      <ram:Content>Handelsregisternummer: H A 123</ram:Content>
+	<ram:IncludedNote>
+	  <ram:Content>RegisterID: München, HRB, 123</ram:Content>
       <ram:SubjectCode>REG</ram:SubjectCode>
     </ram:IncludedNote>
-    <ram:IncludedNote>
+	<ram:IncludedNote>
       <ram:Content>Die Forderung aus dieser Rechnung wurde an die Factoring GmbH abgetreten.</ram:Content>
       <ram:SubjectCode>ACC</ram:SubjectCode>
     </ram:IncludedNote>
     <ram:IncludedNote>
-      <ram:Content>ZUGFeRD vers 2.5.0 EN16931</ram:Content>
+      <ram:Content>ZUGFeRD vers 2.6.0 EN16931</ram:Content>
       <ram:SubjectCode>ACB</ram:SubjectCode>
     </ram:IncludedNote>
   </rsm:ExchangedDocument>
@@ -218,7 +218,7 @@ costs, losses or damages could normally have been foreseen.
     <ram:ApplicableHeaderTradeDelivery>
       <ram:ActualDeliverySupplyChainEvent>
         <ram:OccurrenceDateTime>
-          <udt:DateTimeString format="102">20260215</udt:DateTimeString>
+          <udt:DateTimeString format="102">20270215</udt:DateTimeString>
         </ram:OccurrenceDateTime>
       </ram:ActualDeliverySupplyChainEvent>
     </ram:ApplicableHeaderTradeDelivery>
@@ -232,7 +232,7 @@ costs, losses or damages could normally have been foreseen.
         <ram:TypeCode>58</ram:TypeCode>
         <ram:PayeePartyCreditorFinancialAccount>
           <ram:IBANID>DE89370400440532013000</ram:IBANID>
-          <ram:AccountName>Factoring GmbH</ram:AccountName>
+		  <ram:AccountName>Factoring GmbH</ram:AccountName>
         </ram:PayeePartyCreditorFinancialAccount>
       </ram:SpecifiedTradeSettlementPaymentMeans>
       <ram:ApplicableTradeTax>
@@ -250,7 +250,7 @@ costs, losses or damages could normally have been foreseen.
         <ram:RateApplicablePercent>19.00</ram:RateApplicablePercent>
       </ram:ApplicableTradeTax>
       <ram:SpecifiedTradePaymentTerms>
-        <ram:Description>Zahlbar innerhalb 30 Tagen netto bis 19.03.2026, 3% Skonto innerhalb 10 Tagen bis 01.03.2026</ram:Description>
+        <ram:Description>Zahlbar innerhalb 30 Tagen netto bis 19.03.2027, 3% Skonto innerhalb 10 Tagen bis 01.03.2027</ram:Description>
       </ram:SpecifiedTradePaymentTerms>
       <ram:SpecifiedTradeSettlementHeaderMonetarySummation>
         <ram:LineTotalAmount>473.00</ram:LineTotalAmount>

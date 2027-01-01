@@ -51,7 +51,7 @@ pip install -e ".[dev]"
 
 | Extra | Zweck | Installation |
 |-------|-------|--------------|
-| `[xslt2]` | Saxon-HE-Backend für XSLT-2.0-Schematron-Stylesheets (FeRD Factur-X 1.09.2 und KoSIT XRechnung 3.0.2). Erforderlich für lokale Schematron-Validierung; lxml unterstützt nur XSLT 1.0. | `pip install mcp-einvoicing-de[xslt2]` |
+| `[xslt2]` | Saxon-HE-Backend für XSLT-2.0-Schematron-Stylesheets (FeRD Factur-X 1.10 und KoSIT XRechnung 3.0.2). Erforderlich für lokale Schematron-Validierung; lxml unterstützt nur XSLT 1.0. | `pip install mcp-einvoicing-de[xslt2]` |
 | `[pdf]` | Zusaetzliche PDF-Hilfsfunktionen fuer die Extraktion eingebetteter XML-Dateien (`pikepdf` ist auch eine Basisabhaengigkeit fuer die PDF/A-3-Generierung). | `pip install mcp-einvoicing-de[pdf]` |
 | `[pymupdf]` | Alternative PDF-Engine (verwendet `PyMuPDF`). | `pip install mcp-einvoicing-de[pymupdf]` |
 | `[dev]` | Entwicklungswerkzeuge (pytest, ruff, pre-commit). | `pip install mcp-einvoicing-de[dev]` |
@@ -131,7 +131,7 @@ Die Datei wird beim Speichern automatisch neu geladen. Sie koennen die Konfigura
 |----------|-------------|
 | `invoice_create` | ZUGFeRD- oder XRechnung-XML (CII oder UBL) erzeugen. Erzwingt das B2B-Mandat nach §14 Abs. 2 UStG: Nicht-XML-Ausgaben werden fuer deutsche Rechnungsempfaenger mit USt-IdNr. (DE-Praefix) abgelehnt, sofern nicht `transitional_period_opt_in=True` gesetzt ist. `output_format='pdf'` erzeugt eine PDF/A-3-Hybridrechnung der Stufe B mit sRGB-ICC-Profil, OutputIntent, eingebetteten Schriften und deterministischer /ID. |
 | `invoice_validate` | Rechnung gegen EN 16931 und KoSIT-Regeln (BR-DE-\*) pruefen. Standardmaessig laeuft nur lokale Schematron-Validierung (es verlassen keine Daten den eigenen Rechner); mit `cloud_validate=True` oder `EINVOICING_DE_KOSIT_ENABLE=1` die KoSIT-Cloud-Validierung (ein in `EINVOICING_DE_KOSIT_VALIDATOR_URL` konfigurierter Endpunkt) mit exponentiellem Backoff-Retry (1s/2s/4s) aktivieren. Lokale XSLT-2.0-Validierung erfordert das Extra `[xslt2]`. |
-| `invoice_parse` | Strukturierte Daten aus ZUGFeRD- oder XRechnung-XML extrahieren oder aus einer PDF/A-3-Hybridrechnung mit eingebetteter `factur-x.xml` / `zugferd-invoice.xml`. |
+| `invoice_parse` | Strukturierte Daten aus ZUGFeRD- oder XRechnung-XML extrahieren oder aus einer PDF/A-3-Hybridrechnung mit eingebetteter `factur-x.xml` / `xrechnung.xml` / `zugferd-invoice.xml`. |
 | `invoice_convert` | Zwischen ZUGFeRD-Profilen konvertieren, ZUGFeRD/XRechnung-CII-Header tauschen oder Cross-Syntax-Konvertierung CII/UBL ueber Core `convert_wire_format` durchfuehren. |
 | `datev_export` | ZUGFeRD-Rechnung als DATEV-EXTF-700-Buchungsstapel-CSV-Datei fuer den Import in DATEV-Buchhaltungssoftware exportieren. Standardmaessig SKR-03-Konten (8400 Erloese / 10000 Forderungen). |
 | `tax_rules` | Deutsche Umsatzsteuerregeln abfragen (Saetze, §13b-UStG-Reverse-Charge-Codes, §19-UStG-Kleinunternehmerschwellen nach JStG 2024 mit 25.000 EUR Vorjahr / 100.000 EUR laufendes Jahr, Befreiungen). |
@@ -270,13 +270,15 @@ keine direkte Einreichung an ein deutsches B2G-Landesportal (ZRE/OZG-RE).
 
 | Standard | Version | Profile / Syntax |
 |----------|---------|-----------------|
-| ZUGFeRD | 2.5.2 | MINIMUM, BASIC WL, BASIC, EN 16931, EXTENDED |
+| ZUGFeRD | 2.6 (Factur-X 1.10) | MINIMUM, BASIC WL, BASIC, EN 16931, EXTENDED |
 | XRechnung | 3.0.2 | CII (Cross Industry Invoice), UBL (Universal Business Language) |
 | KoSIT `xrechnung-schematron`-Regelwerk | 2.6.0 | Validierungsregeln für XRechnung 3.0.2 (eigene Versionsachse, getrennt von der Spezifikation) |
 | EN 16931 | 2017 | Europäisches Kerndatenmodell für die elektronische Rechnung |
 | Peppol BIS | 3.0 | Billing 3.0 (EN-16931-konform) |
 
 > **Hinweis:** ZUGFeRD 2.x und XRechnung 3.x teilen auf Profilebene EN 16931 dieselbe CII-XML-Syntax. Eine Konvertierung zwischen beiden Formaten ist daher ohne Datenverlust möglich. Das EXTENDED-Profil ist ZUGFeRD-spezifisch und hat kein XRechnung-Äquivalent.
+
+> **MINIMUM und BASIC WL sind keine E-Rechnung.** In Deutschland dienen diese beiden Profile nur als Buchungshilfe und erfüllen nicht die Anforderungen an eine Rechnung. Ihr Rechnungstyp ist 751 (Vorgabewert), und eine Gutschrift wird mit negativen Beträgen dargestellt.
 
 | Ressource | Link |
 |-----------|------|

@@ -2,10 +2,10 @@
 <!--English disclaimer below.-->
 <!--
 Nutzungsrechte 
-ZUGFeRD Datenformat Version 2.5.0, 30.06.2026
-Beispiel Version 30.06.2026
+ZUGFeRD Datenformat Version 2.6.0, 02.12.2026
+Beispiel Version 02.12.2026
  
-Zweck des Forums elektronische Rechnung Deutschland FeRD, welches am 31. März 2010 unter der Arbeitsgemeinschaft für 
+Zweck des Forums elektronisch Rechnung Deutschland, welches am 31. März 2010 unter der Arbeitsgemeinschaft für 
 wirtschaftliche Verwaltung e. V. gegründet wurde, ist u. a. die Schaffung und Spezifizierung eines offenen Datenformats 
 für strukturierten elektronischen Datenaustausch auf der Grundlage offener und nicht diskriminierender, standardisierter 
 Technologien („ZUGFeRD Datenformat“).
@@ -19,7 +19,7 @@ Die Spezifikation des FeRD zur Implementierung des ZUGFeRD Datenformats ist in i
 abrufbar unter www.ferd-net.de.
  
 Im Einzelnen schließt die Nutzungsgewährung ein: 
-================================================
+=====================================
  
 FeRD räumt eine Lizenz für die Nutzung des urheberrechtlich geschützten ZUGFeRD Datenformats in der jeweils 
 geltenden und akzeptierten Fassung (www.ferd-net.de) ein. 
@@ -46,7 +46,7 @@ Kosten, Verluste bzw. Schäden hätte normalerweise vorhergesehen werden können
 -->
 <!--
 Right of use 
-ZUGFeRD Data format version 2.5.0, June 30th, 2026
+ZUGFeRD Data format version 2.6.0, December 2, 2026
  
 The purpose of the Forum elektronische Rechnung Deutschland (FeRD), which was founded on March 31, 2010 under the 
 umbrella of Arbeitsgemeinschaft für wirtschaftliche Verwaltung e. V., is, among other things, to create and specify an 
@@ -97,14 +97,14 @@ costs, losses or damages could normally have been foreseen.
     <ram:ID>210113</ram:ID>
     <ram:TypeCode>877</ram:TypeCode>
     <ram:IssueDateTime>
-      <udt:DateTimeString format="102">20250630</udt:DateTimeString>
+      <udt:DateTimeString format="102">20270630</udt:DateTimeString>
     </ram:IssueDateTime>
     <ram:IncludedNote>
       <ram:Content>Schlussrechnung</ram:Content>
       <ram:SubjectCode>ACB</ram:SubjectCode>
     </ram:IncludedNote>
     <ram:IncludedNote>
-      <ram:Content>Geschäftsführer: Herr Geschäftsführer , Muster Bau GmbH etc.</ram:Content>
+      <ram:Content>Geschäftsführer: Herr Geschäftsführer; Unternehmen: Muster Bau GmbH etc.</ram:Content>
       <ram:SubjectCode>REG</ram:SubjectCode>
     </ram:IncludedNote>
     <ram:IncludedNote>
@@ -116,7 +116,7 @@ costs, losses or damages could normally have been foreseen.
       <ram:SubjectCode>AAI</ram:SubjectCode>
     </ram:IncludedNote>
     <ram:IncludedNote>
-      <ram:Content>ZUGFeRD vers 2.5.0 Extended</ram:Content>
+      <ram:Content>ZUGFeRD vers 2.6.0 Extended</ram:Content>
       <ram:SubjectCode>ACB</ram:SubjectCode>
     </ram:IncludedNote>
     <ram:IncludedNote>
@@ -397,7 +397,7 @@ costs, losses or damages could normally have been foreseen.
       </ram:ShipToTradeParty>
       <ram:ActualDeliverySupplyChainEvent>
         <ram:OccurrenceDateTime>
-          <udt:DateTimeString format="102">20250630</udt:DateTimeString>
+          <udt:DateTimeString format="102">20270630</udt:DateTimeString>
         </ram:OccurrenceDateTime>
       </ram:ActualDeliverySupplyChainEvent>
     </ram:ApplicableHeaderTradeDelivery>
@@ -422,16 +422,16 @@ costs, losses or damages could normally have been foreseen.
       </ram:ApplicableTradeTax>
       <ram:BillingSpecifiedPeriod>
         <ram:StartDateTime>
-          <udt:DateTimeString format="102">20250519</udt:DateTimeString>
+          <udt:DateTimeString format="102">20270519</udt:DateTimeString>
         </ram:StartDateTime>
         <ram:EndDateTime>
-          <udt:DateTimeString format="102">20250630</udt:DateTimeString>
+          <udt:DateTimeString format="102">20270630</udt:DateTimeString>
         </ram:EndDateTime>
       </ram:BillingSpecifiedPeriod>
       <ram:SpecifiedTradePaymentTerms>
-        <ram:Description>Bei Zahlung bis zum 20.06.2025 zahlen Sie mit 2,50 % Skonto € 6.741,81</ram:Description>
+        <ram:Description>Bei Zahlung bis zum 20.06.2027 zahlen Sie mit 2,50 % Skonto € 6.741,81</ram:Description>
         <ram:DueDateDateTime>
-          <udt:DateTimeString format="102">20250620</udt:DateTimeString>
+          <udt:DateTimeString format="102">20270620</udt:DateTimeString>
         </ram:DueDateDateTime>
         <ram:ApplicableTradePaymentDiscountTerms>
           <ram:BasisAmount>6779.00</ram:BasisAmount>
@@ -439,9 +439,9 @@ costs, losses or damages could normally have been foreseen.
         </ram:ApplicableTradePaymentDiscountTerms>
       </ram:SpecifiedTradePaymentTerms>
       <ram:SpecifiedTradePaymentTerms>
-        <ram:Description>Bis zum zum 27.06.2025 ohne Abzug</ram:Description>
+        <ram:Description>Bis zum zum 27.06.2027 ohne Abzug</ram:Description>
         <ram:DueDateDateTime>
-          <udt:DateTimeString format="102">20250627</udt:DateTimeString>
+          <udt:DateTimeString format="102">20270627</udt:DateTimeString>
         </ram:DueDateDateTime>
       </ram:SpecifiedTradePaymentTerms>
       <ram:SpecifiedTradeSettlementHeaderMonetarySummation>
@@ -460,7 +460,7 @@ costs, losses or damages could normally have been foreseen.
       <ram:SpecifiedAdvancePayment>
         <ram:PaidAmount>4284.00</ram:PaidAmount>
         <ram:FormattedReceivedDateTime>
-          <qdt:DateTimeString format="102">20250610</qdt:DateTimeString>
+          <qdt:DateTimeString format="102">20270610</qdt:DateTimeString>
         </ram:FormattedReceivedDateTime>
         <ram:IncludedTradeTax>
           <ram:CalculatedAmount>684.00</ram:CalculatedAmount>
@@ -472,14 +472,14 @@ costs, losses or damages could normally have been foreseen.
           <ram:IssuerAssignedID>AR 210111</ram:IssuerAssignedID>
           <ram:TypeCode>875</ram:TypeCode>
           <ram:FormattedIssueDateTime>
-            <qdt:DateTimeString format="102">20250530</qdt:DateTimeString>
+            <qdt:DateTimeString format="102">20270530</qdt:DateTimeString>
           </ram:FormattedIssueDateTime>
         </ram:InvoiceSpecifiedReferencedDocument>
       </ram:SpecifiedAdvancePayment>
       <ram:SpecifiedAdvancePayment>
         <ram:PaidAmount>5716.00</ram:PaidAmount>
         <ram:FormattedReceivedDateTime>
-          <qdt:DateTimeString format="102">20250610</qdt:DateTimeString>
+          <qdt:DateTimeString format="102">20270610</qdt:DateTimeString>
         </ram:FormattedReceivedDateTime>
         <ram:IncludedTradeTax>
           <ram:CalculatedAmount>912.64</ram:CalculatedAmount>
@@ -491,7 +491,7 @@ costs, losses or damages could normally have been foreseen.
           <ram:IssuerAssignedID>AR 210112</ram:IssuerAssignedID>
           <ram:TypeCode>875</ram:TypeCode>
           <ram:FormattedIssueDateTime>
-            <qdt:DateTimeString format="102">20250610</qdt:DateTimeString>
+            <qdt:DateTimeString format="102">20270610</qdt:DateTimeString>
           </ram:FormattedIssueDateTime>
         </ram:InvoiceSpecifiedReferencedDocument>
       </ram:SpecifiedAdvancePayment>

@@ -2,8 +2,8 @@
 <!--English disclaimer below.-->
 <!--
 Nutzungsrechte 
-ZUGFeRD Datenformat Version 2.5.0, 30.06.2026
-Beispiel Version 30.06.2026
+ZUGFeRD Datenformat Version 2.6.0, 02.12.2026
+Beispiel Version 02.12.2026
  
 Zweck des Forums elektronische Rechnung Deutschland FeRD, welches am 31. März 2010 unter der Arbeitsgemeinschaft für 
 wirtschaftliche Verwaltung e. V. gegründet wurde, ist u. a. die Schaffung und Spezifizierung eines offenen Datenformats 
@@ -98,7 +98,7 @@ costs, losses or damages could normally have been foreseen.
     <ram:Name>RECHNUNG</ram:Name>
     <ram:TypeCode>380</ram:TypeCode>
     <ram:IssueDateTime>
-      <udt:DateTimeString format="102">20260831</udt:DateTimeString>
+      <udt:DateTimeString format="102">20270831</udt:DateTimeString>
     </ram:IssueDateTime>
     <ram:IncludedNote>
       <ram:Content>Geschäftsführer: Herr Geschäftsführer , Musterlieferant GmbH etc. </ram:Content>
@@ -123,7 +123,7 @@ costs, losses or damages could normally have been foreseen.
         <ram:LineID>000001</ram:LineID>
       </ram:AssociatedDocumentLineDocument>
       <ram:SpecifiedTradeProduct>
-        <ram:GlobalID schemeID="0160">4009999999999</ram:GlobalID>
+        <ram:GlobalID schemeID="0160">4009999999995</ram:GlobalID>
         <ram:SellerAssignedID>S123456789</ram:SellerAssignedID>
         <ram:Name>Spezial-Artikel A</ram:Name>
         <ram:Description>Artikel für XYZ</ram:Description>
@@ -133,7 +133,7 @@ costs, losses or damages could normally have been foreseen.
           <ram:IssuerAssignedID>4444444444</ram:IssuerAssignedID>
           <ram:LineID>000030</ram:LineID>
           <ram:FormattedIssueDateTime>
-            <qdt:DateTimeString format="102">20260707</qdt:DateTimeString>
+            <qdt:DateTimeString format="102">20270707</qdt:DateTimeString>
           </ram:FormattedIssueDateTime>
         </ram:BuyerOrderReferencedDocument>
         <ram:QuotationReferencedDocument>
@@ -155,15 +155,16 @@ costs, losses or damages could normally have been foreseen.
       <ram:SpecifiedLineTradeSettlement>
         <ram:ApplicableTradeTax>
           <ram:TypeCode>VAT</ram:TypeCode>
+		  <ram:ExemptionReason>Steuerfreie innergemeinschaftliche Lieferung</ram:ExemptionReason>
           <ram:CategoryCode>E</ram:CategoryCode>
           <ram:RateApplicablePercent>0.00</ram:RateApplicablePercent>
         </ram:ApplicableTradeTax>
         <ram:BillingSpecifiedPeriod>
           <ram:StartDateTime>
-            <udt:DateTimeString format="102">20260707</udt:DateTimeString>
+            <udt:DateTimeString format="102">20270707</udt:DateTimeString>
           </ram:StartDateTime>
           <ram:EndDateTime>
-            <udt:DateTimeString format="102">20260831</udt:DateTimeString>
+            <udt:DateTimeString format="102">20270831</udt:DateTimeString>
           </ram:EndDateTime>
         </ram:BillingSpecifiedPeriod>
         <ram:SpecifiedTradeSettlementLineMonetarySummation>
@@ -182,7 +183,7 @@ costs, losses or damages could normally have been foreseen.
         <ram:LineID>000002</ram:LineID>
       </ram:AssociatedDocumentLineDocument>
       <ram:SpecifiedTradeProduct>
-        <ram:GlobalID schemeID="0160">4008888888888</ram:GlobalID>
+        <ram:GlobalID schemeID="0160">4008888888884</ram:GlobalID>
         <ram:SellerAssignedID>S23456789</ram:SellerAssignedID>
         <ram:Name>Schiene BEF</ram:Name>
         <ram:Description>Schiene Befestigung A4</ram:Description>
@@ -192,7 +193,7 @@ costs, losses or damages could normally have been foreseen.
           <ram:IssuerAssignedID>4444444444</ram:IssuerAssignedID>
           <ram:LineID>000040</ram:LineID>
           <ram:FormattedIssueDateTime>
-            <qdt:DateTimeString format="102">20260707</qdt:DateTimeString>
+            <qdt:DateTimeString format="102">20270707</qdt:DateTimeString>
           </ram:FormattedIssueDateTime>
         </ram:BuyerOrderReferencedDocument>
         <ram:GrossPriceProductTradePrice>
@@ -210,15 +211,16 @@ costs, losses or damages could normally have been foreseen.
       <ram:SpecifiedLineTradeSettlement>
         <ram:ApplicableTradeTax>
           <ram:TypeCode>VAT</ram:TypeCode>
+		  <ram:ExemptionReason>Steuerfreie innergemeinschaftliche Lieferung</ram:ExemptionReason>
           <ram:CategoryCode>E</ram:CategoryCode>
           <ram:RateApplicablePercent>0.00</ram:RateApplicablePercent>
         </ram:ApplicableTradeTax>
         <ram:BillingSpecifiedPeriod>
           <ram:StartDateTime>
-            <udt:DateTimeString format="102">20260707</udt:DateTimeString>
+            <udt:DateTimeString format="102">20270707</udt:DateTimeString>
           </ram:StartDateTime>
           <ram:EndDateTime>
-            <udt:DateTimeString format="102">20260831</udt:DateTimeString>
+            <udt:DateTimeString format="102">20270831</udt:DateTimeString>
           </ram:EndDateTime>
         </ram:BillingSpecifiedPeriod>
         <ram:SpecifiedTradeSettlementLineMonetarySummation>
@@ -237,7 +239,7 @@ costs, losses or damages could normally have been foreseen.
         <ram:LineID>000003</ram:LineID>
       </ram:AssociatedDocumentLineDocument>
       <ram:SpecifiedTradeProduct>
-        <ram:GlobalID schemeID="0160">4007777777777</ram:GlobalID>
+        <ram:GlobalID schemeID="0160">4007777777773</ram:GlobalID>
         <ram:SellerAssignedID>S87654321</ram:SellerAssignedID>
         <ram:Name>FESTPKT-TYPXY 987654</ram:Name>
         <ram:Description>Festpunkt</ram:Description>
@@ -247,7 +249,7 @@ costs, losses or damages could normally have been foreseen.
           <ram:IssuerAssignedID>4444444444</ram:IssuerAssignedID>
           <ram:LineID>000050</ram:LineID>
           <ram:FormattedIssueDateTime>
-            <qdt:DateTimeString format="102">20260707</qdt:DateTimeString>
+            <qdt:DateTimeString format="102">20270707</qdt:DateTimeString>
           </ram:FormattedIssueDateTime>
         </ram:BuyerOrderReferencedDocument>
         <ram:GrossPriceProductTradePrice>
@@ -265,15 +267,16 @@ costs, losses or damages could normally have been foreseen.
       <ram:SpecifiedLineTradeSettlement>
         <ram:ApplicableTradeTax>
           <ram:TypeCode>VAT</ram:TypeCode>
+		  <ram:ExemptionReason>Steuerfreie innergemeinschaftliche Lieferung</ram:ExemptionReason>
           <ram:CategoryCode>E</ram:CategoryCode>
           <ram:RateApplicablePercent>0.00</ram:RateApplicablePercent>
         </ram:ApplicableTradeTax>
         <ram:BillingSpecifiedPeriod>
           <ram:StartDateTime>
-            <udt:DateTimeString format="102">20260707</udt:DateTimeString>
+            <udt:DateTimeString format="102">20270707</udt:DateTimeString>
           </ram:StartDateTime>
           <ram:EndDateTime>
-            <udt:DateTimeString format="102">20260831</udt:DateTimeString>
+            <udt:DateTimeString format="102">20270831</udt:DateTimeString>
           </ram:EndDateTime>
         </ram:BillingSpecifiedPeriod>
         <ram:SpecifiedTradeSettlementLineMonetarySummation>
@@ -289,7 +292,7 @@ costs, losses or damages could normally have been foreseen.
     </ram:IncludedSupplyChainTradeLineItem>
     <ram:ApplicableHeaderTradeAgreement>
       <ram:SellerTradeParty>
-        <ram:GlobalID schemeID="0088">GLN4000000000</ram:GlobalID>
+        <ram:GlobalID schemeID="0088">4000000000006</ram:GlobalID> <!-- fiktive GLN -->
         <ram:Name>Lieferant GmbH &amp; Co. KG</ram:Name>
         <ram:DefinedTradeContact>
           <ram:PersonName>Georg Verkäufer</ram:PersonName>
@@ -335,19 +338,19 @@ costs, losses or damages could normally have been foreseen.
           <ram:CountryID>AT</ram:CountryID>
         </ram:PostalTradeAddress>
         <ram:SpecifiedTaxRegistration>
-          <ram:ID schemeID="VA">ATU123456789</ram:ID>
+          <ram:ID schemeID="VA">ATU12345675</ram:ID>
         </ram:SpecifiedTaxRegistration>
       </ram:BuyerTradeParty>
       <ram:SellerOrderReferencedDocument>
         <ram:IssuerAssignedID>BE12345678</ram:IssuerAssignedID>
         <ram:FormattedIssueDateTime>
-          <qdt:DateTimeString format="102">20260707</qdt:DateTimeString>
+          <qdt:DateTimeString format="102">20270707</qdt:DateTimeString>
         </ram:FormattedIssueDateTime>
       </ram:SellerOrderReferencedDocument>
       <ram:BuyerOrderReferencedDocument>
         <ram:IssuerAssignedID>4444444444</ram:IssuerAssignedID>
         <ram:FormattedIssueDateTime>
-          <qdt:DateTimeString format="102">20260707</qdt:DateTimeString>
+          <qdt:DateTimeString format="102">20270707</qdt:DateTimeString>
         </ram:FormattedIssueDateTime>
       </ram:BuyerOrderReferencedDocument>
     </ram:ApplicableHeaderTradeAgreement>
@@ -361,18 +364,18 @@ costs, losses or damages could normally have been foreseen.
           <ram:CountryID>AT</ram:CountryID>
         </ram:PostalTradeAddress>
         <ram:SpecifiedTaxRegistration>
-          <ram:ID schemeID="VA">ATU123456789</ram:ID>
+          <ram:ID schemeID="VA">ATU12345675</ram:ID>
         </ram:SpecifiedTaxRegistration>
       </ram:ShipToTradeParty>
       <ram:ActualDeliverySupplyChainEvent>
         <ram:OccurrenceDateTime>
-          <udt:DateTimeString format="102">20260831</udt:DateTimeString>
+          <udt:DateTimeString format="102">20270831</udt:DateTimeString>
         </ram:OccurrenceDateTime>
       </ram:ActualDeliverySupplyChainEvent>
       <ram:DeliveryNoteReferencedDocument>
         <ram:IssuerAssignedID>27010181</ram:IssuerAssignedID>
         <ram:FormattedIssueDateTime>
-          <qdt:DateTimeString format="102">20260831</qdt:DateTimeString>
+          <qdt:DateTimeString format="102">20270831</qdt:DateTimeString>
         </ram:FormattedIssueDateTime>
       </ram:DeliveryNoteReferencedDocument>
     </ram:ApplicableHeaderTradeDelivery>
@@ -398,9 +401,9 @@ costs, losses or damages could normally have been foreseen.
         <ram:RateApplicablePercent>0.00</ram:RateApplicablePercent>
       </ram:ApplicableTradeTax>
       <ram:SpecifiedTradePaymentTerms>
-        <ram:Description>Bis zum 29.10.2026 ohne Abzug</ram:Description>
+        <ram:Description>Bis zum 29.10.2027 ohne Abzug</ram:Description>
         <ram:DueDateDateTime>
-          <udt:DateTimeString format="102">20261029</udt:DateTimeString>
+          <udt:DateTimeString format="102">20271029</udt:DateTimeString>
         </ram:DueDateDateTime>
       </ram:SpecifiedTradePaymentTerms>
       <ram:SpecifiedTradeSettlementHeaderMonetarySummation>

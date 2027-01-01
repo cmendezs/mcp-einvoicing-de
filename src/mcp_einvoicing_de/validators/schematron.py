@@ -7,7 +7,7 @@ under ``mcp_einvoicing_de/rules/`` so local validation works after a plain
 
 Bundled rule sources and versions:
 - ZUGFeRD / Factur-X profiles (MINIMUM, BASIC-WL, BASIC, EN16931, EXTENDED):
-  FeRD / FNFE-MPE release package, Factur-X 1.08 (2025-12-04)
+  FeRD / FNFE-MPE release package, Factur-X 1.10 / ZUGFeRD 2.6 (2026-12-08, applies from 2027-01-04)
 - EN 16931 base (UBL + CII) and XRechnung 3.0.2 CIUS (UBL + CII): the single
   version-matched KoSIT ``validator-configuration-xrechnung`` v2026-08-31
   release (``xrechnung-3.0.2-validator-configuration-2026-08-31.zip``), which
@@ -67,7 +67,7 @@ _RULES_DIR = Path(__file__).parent.parent / "rules"
 # Maps stylesheet key → bundled XSLT file path.
 # Keys mirror the ``_PROFILE_TO_STYLESHEET`` map in tools/invoice_validate.py.
 _STYLESHEET_MAP: dict[str, Path] = {
-    # FeRD / Factur-X 1.08 profile-specific compiled Schematron
+    # FeRD / Factur-X 1.10 profile-specific compiled Schematron
     "zugferd_minimum_cii": _RULES_DIR / "FACTUR-X_MINIMUM.xslt",
     "zugferd_basicwl_cii": _RULES_DIR / "FACTUR-X_BASIC-WL.xslt",
     "zugferd_basic_cii": _RULES_DIR / "FACTUR-X_BASIC.xslt",

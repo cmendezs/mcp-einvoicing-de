@@ -41,6 +41,14 @@ mcp-publisher publish
 
 ## Changelog
 
+### [0.13.0] - 2027-01-01
+
+Factur-X 1.10 / ZUGFeRD 2.6, which applies from 2027-01-04. Details in `CHANGELOG.md`.
+
+- Changed: bundled Factur-X stylesheets 1.10. MINIMUM and BASIC WL take type code `751` and are reported as not being an E-Rechnung.
+- Changed: hybrid PDF uses `Data` for MINIMUM and BASIC WL, and `xrechnung.xml` with XMP version `3.0` for XRECHNUNG.
+- Changed: requires `mcp-einvoicing-core>=1.45.0`.
+
 ### [0.12.1] - 2026-12-31
 
 - Added: the seller and buyer identifiers (BT-29 / BT-46) and legal registration identifier (BT-30 / BT-47) are written and read back in CII and XRechnung UBL, so a seller without a VAT ID can satisfy `BR-CO-26`.
